@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:my_kharcha/constants/app_colors_ext.dart';
 import 'package:my_kharcha/veiws/monthly_budget.dart';
 
-import '../constants/app_colors.dart';
+
 
 class CategoryScreen extends StatefulWidget {
   const CategoryScreen({super.key});
@@ -16,7 +17,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.appBg,
+      backgroundColor: context.colors.appBg,
       body: SingleChildScrollView(
         child: SafeArea(
           child: Padding(
@@ -47,12 +48,12 @@ class _CategoryScreenState extends State<CategoryScreen> {
                               vertical: 10,
                             ),
                             decoration: BoxDecoration(
-                              color: AppColors.bottomNavBarBg,
+                              color: context.colors.bottomNavBarBg,
                               borderRadius: BorderRadius.circular(25),
                             ),
                             child: Icon(
                               Icons.arrow_back_ios,
-                              color: AppColors.blackTxt,
+                              color: context.colors.blackTxt,
                               size: 25,
                             ),
                           ),
@@ -71,7 +72,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
                             child: Text(
                               "Categories",
                               style: GoogleFonts.plusJakartaSans(
-                                color: AppColors.blackTxt,
+                                color: context.colors.blackTxt,
                                 fontSize: 17,
                                 fontWeight: FontWeight.w800,
                               ),
@@ -85,7 +86,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
                 Container(
                   width: double.infinity,
                   decoration: BoxDecoration(
-                    color: AppColors.bottomNavBarBg,
+                    color: context.colors.bottomNavBarBg,
                     borderRadius: BorderRadius.circular(15),
                     border: BoxBorder.all(color: Colors.grey.shade300),
                   ),
@@ -113,7 +114,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
                             Text(
                               "Food",
                               style: GoogleFonts.plusJakartaSans(
-                                color: AppColors.blackTxt,
+                                color: context.colors.blackTxt,
                                 fontSize: 15,
                                 fontWeight: FontWeight.w800,
                               ),
@@ -122,12 +123,12 @@ class _CategoryScreenState extends State<CategoryScreen> {
                             Icon(
                               Icons.menu,
                               size: 25,
-                              color: AppColors.blackTxt,
+                              color: context.colors.blackTxt,
                             ),
                           ],
                         ),
                         Divider(
-                          color: AppColors.greyTxt,
+                          color: context.colors.greyTxt,
                           indent: 5,
                           endIndent: 5,
                           thickness: 0.5,
@@ -152,7 +153,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
                             Text(
                               "Transport",
                               style: GoogleFonts.plusJakartaSans(
-                                color: AppColors.blackTxt,
+                                color: context.colors.blackTxt,
                                 fontSize: 15,
                                 fontWeight: FontWeight.w800,
                               ),
@@ -161,12 +162,12 @@ class _CategoryScreenState extends State<CategoryScreen> {
                             Icon(
                               Icons.menu,
                               size: 25,
-                              color: AppColors.blackTxt,
+                              color: context.colors.blackTxt,
                             ),
                           ],
                         ),
                         Divider(
-                          color: AppColors.greyTxt,
+                          color: context.colors.greyTxt,
                           indent: 5,
                           endIndent: 5,
                           thickness: 0.5,
@@ -191,7 +192,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
                             Text(
                               "Bill",
                               style: GoogleFonts.plusJakartaSans(
-                                color: AppColors.blackTxt,
+                                color: context.colors.blackTxt,
                                 fontSize: 15,
                                 fontWeight: FontWeight.w800,
                               ),
@@ -200,12 +201,12 @@ class _CategoryScreenState extends State<CategoryScreen> {
                             Icon(
                               Icons.menu,
                               size: 25,
-                              color: AppColors.blackTxt,
+                              color: context.colors.blackTxt,
                             ),
                           ],
                         ),
                         Divider(
-                          color: AppColors.greyTxt,
+                          color: context.colors.greyTxt,
                           indent: 5,
                           endIndent: 5,
                           thickness: 0.5,
@@ -230,7 +231,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
                             Text(
                               "Shopping",
                               style: GoogleFonts.plusJakartaSans(
-                                color: AppColors.blackTxt,
+                                color: context.colors.blackTxt,
                                 fontSize: 15,
                                 fontWeight: FontWeight.w800,
                               ),
@@ -239,12 +240,12 @@ class _CategoryScreenState extends State<CategoryScreen> {
                             Icon(
                               Icons.menu,
                               size: 25,
-                              color: AppColors.blackTxt,
+                              color: context.colors.blackTxt,
                             ),
                           ],
                         ),
                         Divider(
-                          color: AppColors.greyTxt,
+                          color: context.colors.greyTxt,
                           indent: 5,
                           endIndent: 5,
                           thickness: 0.5,
@@ -269,7 +270,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
                             Text(
                               "Health",
                               style: GoogleFonts.plusJakartaSans(
-                                color: AppColors.blackTxt,
+                                color: context.colors.blackTxt,
                                 fontSize: 15,
                                 fontWeight: FontWeight.w800,
                               ),
@@ -278,12 +279,12 @@ class _CategoryScreenState extends State<CategoryScreen> {
                             Icon(
                               Icons.menu,
                               size: 25,
-                              color: AppColors.blackTxt,
+                              color: context.colors.blackTxt,
                             ),
                           ],
                         ),
                         Divider(
-                          color: AppColors.greyTxt,
+                          color: context.colors.greyTxt,
                           indent: 5,
                           endIndent: 5,
                           thickness: 0.5,
@@ -308,7 +309,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
                             Text(
                               "Fun",
                               style: GoogleFonts.plusJakartaSans(
-                                color: AppColors.blackTxt,
+                                color: context.colors.blackTxt,
                                 fontSize: 15,
                                 fontWeight: FontWeight.w800,
                               ),
@@ -317,12 +318,12 @@ class _CategoryScreenState extends State<CategoryScreen> {
                             Icon(
                               Icons.menu,
                               size: 25,
-                              color: AppColors.blackTxt,
+                              color: context.colors.blackTxt,
                             ),
                           ],
                         ),
                         Divider(
-                          color: AppColors.greyTxt,
+                          color: context.colors.greyTxt,
                           indent: 5,
                           endIndent: 5,
                           thickness: 0.5,
@@ -347,7 +348,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
                             Text(
                               "Education",
                               style: GoogleFonts.plusJakartaSans(
-                                color: AppColors.blackTxt,
+                                color: context.colors.blackTxt,
                                 fontSize: 15,
                                 fontWeight: FontWeight.w800,
                               ),
@@ -356,12 +357,12 @@ class _CategoryScreenState extends State<CategoryScreen> {
                             Icon(
                               Icons.menu,
                               size: 25,
-                              color: AppColors.blackTxt,
+                              color: context.colors.blackTxt,
                             ),
                           ],
                         ),
                         Divider(
-                          color: AppColors.greyTxt,
+                          color: context.colors.greyTxt,
                           indent: 5,
                           endIndent: 5,
                           thickness: 0.5,
@@ -386,7 +387,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
                             Text(
                               "Others",
                               style: GoogleFonts.plusJakartaSans(
-                                color: AppColors.blackTxt,
+                                color: context.colors.blackTxt,
                                 fontSize: 15,
                                 fontWeight: FontWeight.w800,
                               ),
@@ -395,7 +396,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
                             Icon(
                               Icons.menu,
                               size: 25,
-                              color: AppColors.blackTxt,
+                              color: context.colors.blackTxt,
                             ),
                           ],
                         ),
@@ -408,9 +409,9 @@ class _CategoryScreenState extends State<CategoryScreen> {
                   width: double.infinity,
                   height: 70,
                   decoration: BoxDecoration(
-                    color: AppColors.lightGreen,
+                    color: context.colors.lightGreen,
                     borderRadius: BorderRadius.circular(16),
-                    border: Border.all(color: AppColors.linearBarLight),
+                    border: Border.all(color: context.colors.linearBarLight),
                   ),
                   child: Padding(
                     padding: const EdgeInsets.all(12.0),
@@ -419,7 +420,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
                         Text(
                           "Tap a category to rename it or change its color and icon. Drag the handle to reorder.",
                           style: GoogleFonts.plusJakartaSans(
-                            color: AppColors.greenBg,
+                            color: context.colors.greenBg,
                             fontSize: 15,
                             fontWeight: FontWeight.w500,
                           ),
@@ -435,9 +436,9 @@ class _CategoryScreenState extends State<CategoryScreen> {
                   height: 40,
                   child: ElevatedButton(
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: AppColors.greenBg,
+                      backgroundColor: context.colors.greenBg,
                     ),
-                    onPressed: ()  {
+                    onPressed: () {
                       isLoading = false;
                       setState(() {});
                     },
@@ -445,11 +446,11 @@ class _CategoryScreenState extends State<CategoryScreen> {
                         ? Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              const SizedBox(
+                               SizedBox(
                                 width: 20,
                                 height: 20,
                                 child: CircularProgressIndicator(
-                                  color: AppColors.appBg,
+                                  color: context.colors.appBg,
                                   strokeWidth: 2,
                                 ),
                               ),
@@ -459,7 +460,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
                         : Text(
                             "+ Add Category",
                             style: GoogleFonts.plusJakartaSans(
-                              color: AppColors.appBg,
+                              color: context.colors.appBg,
                               fontSize: 22,
                               fontWeight: FontWeight.bold,
                             ),

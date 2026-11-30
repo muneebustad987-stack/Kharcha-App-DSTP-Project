@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:my_kharcha/constants/app_colors_ext.dart';
 import 'package:my_kharcha/veiws/summary_screen.dart';
 
-import '../constants/app_colors.dart';
+
 
 class MonthlyBudget extends StatefulWidget {
   const MonthlyBudget({super.key});
@@ -17,7 +18,7 @@ class _MonthlyBudgetState extends State<MonthlyBudget> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.appBg,
+      backgroundColor: context.colors.appBg,
       body: SingleChildScrollView(
         child: SafeArea(
           child: Padding(
@@ -48,12 +49,12 @@ class _MonthlyBudgetState extends State<MonthlyBudget> {
                               vertical: 10,
                             ),
                             decoration: BoxDecoration(
-                              color: AppColors.bottomNavBarBg,
+                              color: context.colors.bottomNavBarBg,
                               borderRadius: BorderRadius.circular(25),
                             ),
                             child: Icon(
                               Icons.arrow_back_ios,
-                              color: AppColors.blackTxt,
+                              color: context.colors.blackTxt,
                               size: 25,
                             ),
                           ),
@@ -72,7 +73,7 @@ class _MonthlyBudgetState extends State<MonthlyBudget> {
                             child: Text(
                               "Monthly Budget",
                               style: GoogleFonts.plusJakartaSans(
-                                color: AppColors.blackTxt,
+                                color: context.colors.blackTxt,
                                 fontSize: 17,
                                 fontWeight: FontWeight.w800,
                               ),
@@ -88,7 +89,7 @@ class _MonthlyBudgetState extends State<MonthlyBudget> {
                   width: double.infinity,
                   height: 160,
                   decoration: BoxDecoration(
-                    color: AppColors.greenBg,
+                    color: context.colors.greenBg,
                     borderRadius: BorderRadius.circular(24),
                   ),
                   child: Padding(
@@ -99,7 +100,7 @@ class _MonthlyBudgetState extends State<MonthlyBudget> {
                         Text(
                           "October Spanding",
                           style: GoogleFonts.plusJakartaSans(
-                            color: AppColors.bottomNavBarBg,
+                            color: context.colors.bottomNavBarBg,
                             fontSize: 14,
                             fontWeight: FontWeight.w600,
                           ),
@@ -107,7 +108,7 @@ class _MonthlyBudgetState extends State<MonthlyBudget> {
                         Text(
                           "Rs. 60,000",
                           style: GoogleFonts.plusJakartaSans(
-                            color: AppColors.bottomNavBarBg,
+                            color: context.colors.bottomNavBarBg,
                             fontSize: 38,
                             fontWeight: FontWeight.w600,
                           ),
@@ -117,7 +118,7 @@ class _MonthlyBudgetState extends State<MonthlyBudget> {
                             Text(
                               "Rs51,000 given to categories . Rs9,000 not assigned",
                               style: GoogleFonts.plusJakartaSans(
-                                color: AppColors.bottomNavBarBg,
+                                color: context.colors.bottomNavBarBg,
                                 fontSize: 13,
                                 fontWeight: FontWeight.w600,
                               ),
@@ -134,7 +135,7 @@ class _MonthlyBudgetState extends State<MonthlyBudget> {
                   width: double.infinity,
                   height: 62,
                   decoration: BoxDecoration(
-                    color: AppColors.bottomNavBarBg,
+                    color: context.colors.bottomNavBarBg,
                     borderRadius: BorderRadius.circular(16),
                     border: Border.all(color: Colors.grey.shade300),
                   ),
@@ -146,7 +147,7 @@ class _MonthlyBudgetState extends State<MonthlyBudget> {
                           Text(
                             "Warn me at 80%",
                             style: TextStyle(
-                              color: AppColors.blackTxt,
+                              color: context.colors.blackTxt,
                               fontSize: 15,
                               fontWeight: FontWeight.w700,
                             ),
@@ -154,7 +155,7 @@ class _MonthlyBudgetState extends State<MonthlyBudget> {
                           Text(
                             "Get a nudge before you overspend",
                             style: GoogleFonts.plusJakartaSans(
-                              color: AppColors.greyTxt,
+                              color: context.colors.greyTxt,
                               fontSize: 13,
                               fontWeight: FontWeight.w400,
                             ),
@@ -167,8 +168,8 @@ class _MonthlyBudgetState extends State<MonthlyBudget> {
                         height: 30,
                         decoration: BoxDecoration(
                           color: isSwitched
-                              ? AppColors.greenBg
-                              : AppColors.greyTxt,
+                              ? context.colors.greenBg
+                              : context.colors.greyTxt,
                           borderRadius: BorderRadius.circular(30),
                         ),
                         child: GestureDetector(
@@ -203,7 +204,7 @@ class _MonthlyBudgetState extends State<MonthlyBudget> {
                   child: Text(
                     "Limits by category",
                     style: GoogleFonts.plusJakartaSans(
-                      color: AppColors.greyTxt,
+                      color: context.colors.greyTxt,
                       fontSize: 13,
                       fontWeight: FontWeight.w700,
                     ),
@@ -214,9 +215,9 @@ class _MonthlyBudgetState extends State<MonthlyBudget> {
                   width: double.infinity,
                   padding: EdgeInsets.all(18),
                   decoration: BoxDecoration(
-                    color: AppColors.bottomNavBarBg,
+                    color: context.colors.bottomNavBarBg,
                     borderRadius: BorderRadius.circular(18),
-                    border: Border.all(color: AppColors.appBg),
+                    border: Border.all(color: context.colors.appBg),
                   ),
                   child: Column(
                     children: [
@@ -225,7 +226,7 @@ class _MonthlyBudgetState extends State<MonthlyBudget> {
                           Text(
                             "Food",
                             style: GoogleFonts.plusJakartaSans(
-                              color: AppColors.blackTxt,
+                              color: context.colors.blackTxt,
                               fontSize: 15,
                               fontWeight: FontWeight.w700,
                             ),
@@ -234,7 +235,7 @@ class _MonthlyBudgetState extends State<MonthlyBudget> {
                           Text(
                             "Rs 11,600/15,000",
                             style: GoogleFonts.plusJakartaSans(
-                              color: AppColors.greyTxt,
+                              color: context.colors.greyTxt,
                               fontSize: 14,
                               fontWeight: FontWeight.w600,
                             ),
@@ -243,13 +244,13 @@ class _MonthlyBudgetState extends State<MonthlyBudget> {
                       ),
                       LinearProgressIndicator(
                         value: 0.75,
-                        color: AppColors.linearBarLight,
+                        color: context.colors.linearBarLight,
                         backgroundColor: Colors.grey.shade300,
                         minHeight: 8,
                         borderRadius: BorderRadius.circular(20),
                       ),
                       Divider(
-                        color: AppColors.greyTxt,
+                        color: context.colors.greyTxt,
                         indent: 5,
                         endIndent: 5,
                         thickness: 0.5,
@@ -259,7 +260,7 @@ class _MonthlyBudgetState extends State<MonthlyBudget> {
                           Text(
                             "Bills",
                             style: GoogleFonts.plusJakartaSans(
-                              color: AppColors.blackTxt,
+                              color: context.colors.blackTxt,
                               fontSize: 15,
                               fontWeight: FontWeight.w700,
                             ),
@@ -283,7 +284,7 @@ class _MonthlyBudgetState extends State<MonthlyBudget> {
                         borderRadius: BorderRadius.circular(20),
                       ),
                       Divider(
-                        color: AppColors.greyTxt,
+                        color: context.colors.greyTxt,
                         indent: 5,
                         endIndent: 5,
                         thickness: 0.5,
@@ -293,7 +294,7 @@ class _MonthlyBudgetState extends State<MonthlyBudget> {
                           Text(
                             "Transport",
                             style: GoogleFonts.plusJakartaSans(
-                              color: AppColors.blackTxt,
+                              color: context.colors.blackTxt,
                               fontSize: 15,
                               fontWeight: FontWeight.w700,
                             ),
@@ -302,7 +303,7 @@ class _MonthlyBudgetState extends State<MonthlyBudget> {
                           Text(
                             "Rs 5,200/6,000",
                             style: GoogleFonts.plusJakartaSans(
-                              color: AppColors.greyTxt,
+                              color: context.colors.greyTxt,
                               fontSize: 14,
                               fontWeight: FontWeight.w600,
                             ),
@@ -317,7 +318,7 @@ class _MonthlyBudgetState extends State<MonthlyBudget> {
                         borderRadius: BorderRadius.circular(20),
                       ),
                       Divider(
-                        color: AppColors.greyTxt,
+                        color: context.colors.greyTxt,
                         indent: 5,
                         endIndent: 5,
                         thickness: 0.5,
@@ -327,7 +328,7 @@ class _MonthlyBudgetState extends State<MonthlyBudget> {
                           Text(
                             "Shopping",
                             style: GoogleFonts.plusJakartaSans(
-                              color: AppColors.blackTxt,
+                              color: context.colors.blackTxt,
                               fontSize: 15,
                               fontWeight: FontWeight.w700,
                             ),
@@ -336,7 +337,7 @@ class _MonthlyBudgetState extends State<MonthlyBudget> {
                           Text(
                             "Rs 4,800/8,000",
                             style: GoogleFonts.plusJakartaSans(
-                              color: AppColors.greyTxt,
+                              color: context.colors.greyTxt,
                               fontSize: 14,
                               fontWeight: FontWeight.w600,
                             ),
@@ -345,13 +346,13 @@ class _MonthlyBudgetState extends State<MonthlyBudget> {
                       ),
                       LinearProgressIndicator(
                         value: 0.62,
-                        color: AppColors.linearBarLight,
+                        color: context.colors.linearBarLight,
                         backgroundColor: Colors.grey.shade300,
                         minHeight: 8,
                         borderRadius: BorderRadius.circular(20),
                       ),
                       Divider(
-                        color: AppColors.greyTxt,
+                        color: context.colors.greyTxt,
                         indent: 5,
                         endIndent: 5,
                         thickness: 0.5,
@@ -361,7 +362,7 @@ class _MonthlyBudgetState extends State<MonthlyBudget> {
                           Text(
                             "Health",
                             style: GoogleFonts.plusJakartaSans(
-                              color: AppColors.blackTxt,
+                              color: context.colors.blackTxt,
                               fontSize: 15,
                               fontWeight: FontWeight.w700,
                             ),
@@ -370,7 +371,7 @@ class _MonthlyBudgetState extends State<MonthlyBudget> {
                           Text(
                             "Rs 24,00/4,000",
                             style: GoogleFonts.plusJakartaSans(
-                              color: AppColors.greyTxt,
+                              color: context.colors.greyTxt,
                               fontSize: 14,
                               fontWeight: FontWeight.w600,
                             ),
@@ -379,13 +380,13 @@ class _MonthlyBudgetState extends State<MonthlyBudget> {
                       ),
                       LinearProgressIndicator(
                         value: 0.58,
-                        color: AppColors.linearBarLight,
+                        color: context.colors.linearBarLight,
                         backgroundColor: Colors.grey.shade300,
                         minHeight: 8,
                         borderRadius: BorderRadius.circular(20),
                       ),
                       Divider(
-                        color: AppColors.greyTxt,
+                        color: context.colors.greyTxt,
                         indent: 5,
                         endIndent: 5,
                         thickness: 0.5,
@@ -395,7 +396,7 @@ class _MonthlyBudgetState extends State<MonthlyBudget> {
                           Text(
                             "Fun",
                             style: GoogleFonts.plusJakartaSans(
-                              color: AppColors.blackTxt,
+                              color: context.colors.blackTxt,
                               fontSize: 15,
                               fontWeight: FontWeight.w700,
                             ),
@@ -404,7 +405,7 @@ class _MonthlyBudgetState extends State<MonthlyBudget> {
                           Text(
                             "Rs 3,200/4,000",
                             style: GoogleFonts.plusJakartaSans(
-                              color: AppColors.greyTxt,
+                              color: context.colors.greyTxt,
                               fontSize: 14,
                               fontWeight: FontWeight.w600,
                             ),
@@ -419,7 +420,7 @@ class _MonthlyBudgetState extends State<MonthlyBudget> {
                         borderRadius: BorderRadius.circular(20),
                       ),
                       Divider(
-                        color: AppColors.greyTxt,
+                        color: context.colors.greyTxt,
                         indent: 5,
                         endIndent: 5,
                         thickness: 0.5,
@@ -434,7 +435,7 @@ class _MonthlyBudgetState extends State<MonthlyBudget> {
                   height: 40,
                   child: ElevatedButton(
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: AppColors.greenBg,
+                      backgroundColor: context.colors.greenBg,
                     ),
                     onPressed: () async {
                       isLoading = false;
@@ -448,11 +449,11 @@ class _MonthlyBudgetState extends State<MonthlyBudget> {
                         ? Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              const SizedBox(
+                               SizedBox(
                                 width: 20,
                                 height: 20,
                                 child: CircularProgressIndicator(
-                                  color: AppColors.appBg,
+                                  color: context.colors.appBg,
                                   strokeWidth: 2,
                                 ),
                               ),
@@ -462,7 +463,7 @@ class _MonthlyBudgetState extends State<MonthlyBudget> {
                         : Text(
                             "Save Budget",
                             style: GoogleFonts.plusJakartaSans(
-                              color: AppColors.appBg,
+                              color: context.colors.appBg,
                               fontSize: 20,
                               fontWeight: FontWeight.bold,
                             ),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:my_kharcha/constants/app_colors.dart';
+
+import 'package:my_kharcha/constants/app_colors_ext.dart';
 
 import 'LoginScreen.dart';
 
@@ -24,7 +25,7 @@ class _SignupScreenState extends State<SignupScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.appBg,
+      backgroundColor: context.colors.appBg,
       body: SingleChildScrollView(
         child: SafeArea(
           child: Column(
@@ -38,12 +39,12 @@ class _SignupScreenState extends State<SignupScreen> {
                   padding: EdgeInsets.symmetric(horizontal: 10, vertical: 10),
                   margin: EdgeInsets.symmetric(horizontal: 10, vertical: 10),
                   decoration: BoxDecoration(
-                    color: AppColors.bottomNavBarBg,
+                    color: context.colors.bottomNavBarBg,
                     borderRadius: BorderRadius.circular(25),
                   ),
                   child: Icon(
                     Icons.arrow_back_ios,
-                    color: AppColors.blackTxt,
+                    color: context.colors.blackTxt,
                     size: 25,
                   ),
                 ),
@@ -57,7 +58,7 @@ class _SignupScreenState extends State<SignupScreen> {
                     Text(
                       "Create your account",
                       style: GoogleFonts.plusJakartaSans(
-                        color: AppColors.blackTxt,
+                        color: context.colors.blackTxt,
                         fontSize: 28,
                         fontWeight: FontWeight.w800,
                       ),
@@ -66,15 +67,15 @@ class _SignupScreenState extends State<SignupScreen> {
                     Text(
                       "Back up your expenses and use Kharcha on all your devices.",
                       style: GoogleFonts.plusJakartaSans(
-                        color: AppColors.greyTxt,
+                        color: context.colors.greyTxt,
                         fontSize: 16,
                       ),
                     ),
                     SizedBox(height: 20),
                     Text(
                       "Full name",
-                      style: TextStyle(
-                        color: AppColors.greyTxt,
+                      style: GoogleFonts.plusJakartaSans(
+                        color: context.colors.greyTxt,
                         fontSize: 16,
                         fontWeight: FontWeight.w200,
                       ),
@@ -92,13 +93,17 @@ class _SignupScreenState extends State<SignupScreen> {
                       },
                       keyboardType: TextInputType.emailAddress,
                       enableSuggestions: true,
-                      style: const TextStyle(color: AppColors.greyTxt),
+                      style: GoogleFonts.plusJakartaSans(
+                        color: context.colors.greyTxt,
+                      ),
                       decoration: InputDecoration(
-                        fillColor: AppColors.bottomNavBarBg,
+                        fillColor: context.colors.bottomNavBarBg,
                         filled: true,
 
                         hintText: "Your name",
-                        hintStyle: const TextStyle(color: AppColors.greyTxt),
+                        hintStyle: GoogleFonts.plusJakartaSans(
+                          color: context.colors.greyTxt,
+                        ),
                         enabledBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(12.0),
                           borderSide: const BorderSide(
@@ -108,8 +113,8 @@ class _SignupScreenState extends State<SignupScreen> {
                         ),
                         focusedBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(12.0),
-                          borderSide: const BorderSide(
-                            color: AppColors.greyTxt,
+                          borderSide: BorderSide(
+                            color: context.colors.greyTxt,
                             width: 2.0,
                           ),
                         ),
@@ -119,8 +124,8 @@ class _SignupScreenState extends State<SignupScreen> {
                     SizedBox(height: 20),
                     Text(
                       "Email",
-                      style: TextStyle(
-                        color: AppColors.greyTxt,
+                      style: GoogleFonts.plusJakartaSans(
+                        color: context.colors.greyTxt,
                         fontSize: 16,
                         fontWeight: FontWeight.w200,
                       ),
@@ -138,13 +143,13 @@ class _SignupScreenState extends State<SignupScreen> {
                       },
                       keyboardType: TextInputType.emailAddress,
                       enableSuggestions: true,
-                      style: const TextStyle(color: AppColors.greyTxt),
+                      style: TextStyle(color: context.colors.greyTxt),
                       decoration: InputDecoration(
-                        fillColor: AppColors.bottomNavBarBg,
+                        fillColor: context.colors.bottomNavBarBg,
                         filled: true,
 
                         hintText: "muneebsheikh@gmail.com",
-                        hintStyle: const TextStyle(color: AppColors.greyTxt),
+                        hintStyle: TextStyle(color: context.colors.greyTxt),
                         enabledBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(12.0),
                           borderSide: const BorderSide(
@@ -154,8 +159,8 @@ class _SignupScreenState extends State<SignupScreen> {
                         ),
                         focusedBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(12.0),
-                          borderSide: const BorderSide(
-                            color: AppColors.greyTxt,
+                          borderSide: BorderSide(
+                            color: context.colors.greyTxt,
                             width: 2.0,
                           ),
                         ),
@@ -165,30 +170,30 @@ class _SignupScreenState extends State<SignupScreen> {
                     SizedBox(height: 20),
                     Text(
                       "Password",
-                      style: TextStyle(color: AppColors.greyTxt),
+                      style: TextStyle(color: context.colors.greyTxt),
                     ),
                     SizedBox(height: 10),
                     TextField(
                       obscureText: isProtected,
                       focusNode: passFocus,
                       autofillHints: const [AutofillHints.password],
-                      style: const TextStyle(color: AppColors.greyTxt),
+                      style: TextStyle(color: context.colors.greyTxt),
                       decoration: InputDecoration(
-                        fillColor: AppColors.appBg,
+                        fillColor: context.colors.appBg,
                         filled: true,
                         hintText: "Create a Password",
-                        hintStyle: const TextStyle(color: AppColors.greyTxt),
+                        hintStyle: TextStyle(color: context.colors.greyTxt),
                         enabledBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(12.0),
-                          borderSide: const BorderSide(
-                            color: AppColors.greyTxt,
+                          borderSide: BorderSide(
+                            color: context.colors.greyTxt,
                             width: 1.0,
                           ),
                         ),
                         focusedBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(12.0),
-                          borderSide: const BorderSide(
-                            color: AppColors.greyTxt,
+                          borderSide: BorderSide(
+                            color: context.colors.greyTxt,
                             width: 2.0,
                           ),
                         ),
@@ -199,13 +204,13 @@ class _SignupScreenState extends State<SignupScreen> {
                             setState(() {});
                           },
                           icon: isProtected
-                              ? const Icon(
+                              ? Icon(
                                   Icons.visibility_off_outlined,
-                                  color: AppColors.greyTxt,
+                                  color: context.colors.greyTxt,
                                 )
-                              : const Icon(
+                              : Icon(
                                   Icons.visibility_outlined,
-                                  color: AppColors.greyTxt,
+                                  color: context.colors.greyTxt,
                                 ),
                         ),
                       ),
@@ -215,24 +220,25 @@ class _SignupScreenState extends State<SignupScreen> {
                       child: Row(
                         children: [
                           Checkbox(
-                            activeColor: AppColors.greenBg,
-                            value: isDone = true,
+                            activeColor: context.colors.greenBg,
+                            value: isDone,
                             onChanged: (isCheckedFlag) {
-                              isDone = isCheckedFlag!;
-                              setState(() {});
+                              setState(() {
+                                isDone = isCheckedFlag!;
+                              });
                             },
                           ),
                           Text(
                             "I agree to the",
                             style: GoogleFonts.plusJakartaSans(
-                              color: AppColors.greyTxt,
+                              color: context.colors.greyTxt,
                               fontSize: 15,
                             ),
                           ),
                           Text(
                             "Terms",
                             style: TextStyle(
-                              color: AppColors.blackTxt,
+                              color: context.colors.blackTxt,
                               fontSize: 15,
                               fontWeight: FontWeight.w800,
                             ),
@@ -241,7 +247,7 @@ class _SignupScreenState extends State<SignupScreen> {
                           Text(
                             "and",
                             style: GoogleFonts.plusJakartaSans(
-                              color: AppColors.greyTxt,
+                              color: context.colors.greyTxt,
                               fontSize: 15,
                             ),
                           ),
@@ -249,7 +255,7 @@ class _SignupScreenState extends State<SignupScreen> {
                           Text(
                             "Privacy Policy.",
                             style: TextStyle(
-                              color: AppColors.blackTxt,
+                              color: context.colors.blackTxt,
                               fontSize: 15,
                               fontWeight: FontWeight.w800,
                             ),
@@ -261,28 +267,37 @@ class _SignupScreenState extends State<SignupScreen> {
                     Container(
                       padding: EdgeInsets.symmetric(horizontal: 16),
                       width: double.infinity,
-                      height: 40,
+
+                      height: 50,
                       child: ElevatedButton(
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: AppColors.greenBg,
+                          backgroundColor: context.colors.greenBg,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadiusGeometry.circular(12),
+                          ),
                         ),
                         onPressed: () async {
-                          isLoading = false;
+                          isLoading = true;
                           setState(() {});
-                          await Future.delayed(Duration(seconds: 3));
-
-                          isLoading = false;
+                          await Future.delayed(Duration(seconds: 2));
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => const LoginPage(),
+                            ),
+                          );
+                          isLoading = true;
                           setState(() {});
                         },
                         child: isLoading
                             ? Row(
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
-                                  const SizedBox(
+                                  SizedBox(
                                     width: 20,
                                     height: 20,
                                     child: CircularProgressIndicator(
-                                      color: AppColors.appBg,
+                                      color: context.colors.appBg,
                                       strokeWidth: 2,
                                     ),
                                   ),
@@ -292,7 +307,7 @@ class _SignupScreenState extends State<SignupScreen> {
                             : Text(
                                 "Create account",
                                 style: GoogleFonts.plusJakartaSans(
-                                  color: AppColors.appBg,
+                                  color: context.colors.appBg,
                                   fontSize: 20,
                                   fontWeight: FontWeight.bold,
                                 ),
@@ -306,7 +321,7 @@ class _SignupScreenState extends State<SignupScreen> {
                         Text(
                           "Already have an account?",
                           style: GoogleFonts.plusJakartaSans(
-                            color: AppColors.greyTxt,
+                            color: context.colors.greyTxt,
                           ),
                         ),
                         TextButton(
@@ -321,7 +336,7 @@ class _SignupScreenState extends State<SignupScreen> {
                           child: Text(
                             "Log in",
                             style: GoogleFonts.plusJakartaSans(
-                              color: AppColors.greenBg,
+                              color: context.colors.greenBg,
                               fontWeight: FontWeight.w800,
                             ),
                           ),

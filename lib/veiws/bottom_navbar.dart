@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:my_kharcha/constants/app_colors.dart';
+
+import 'package:my_kharcha/constants/app_colors_ext.dart';
 import 'package:my_kharcha/veiws/Add_expense_screen.dart';
 import 'package:my_kharcha/veiws/HomeScreen.dart';
 import 'package:my_kharcha/veiws/expenses_screen.dart';
@@ -25,13 +26,13 @@ class _DashboardScreenState extends State<DashboardScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.appBg,
+      backgroundColor: context.colors.appBg,
       body: _screens[currentIndex],
       bottomNavigationBar: Container(
         padding: EdgeInsets.only(
           bottom: MediaQuery.of(context).viewPadding.bottom,
         ),
-        color: AppColors.bottomNavBarBg,
+        color: context.colors.bottomNavBarBg,
         child: Padding(
           padding: const EdgeInsets.only(top: 8.0),
           child: Row(
@@ -50,11 +51,14 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 child: Container(
                   height: 52,
                   width: 52,
-                  decoration: const BoxDecoration(
-                    color: AppColors.greenBg,
+                  decoration:  BoxDecoration(
+                    color: context.colors.greenBg,
                     shape: BoxShape.circle,
                   ),
-                  child: const Icon(Icons.add, color: AppColors.bottomNavBarBg),
+                  child:  Icon(
+                    Icons.add,
+                    color: context.colors.bottomNavBarBg,
+                  ),
                 ),
               ),
               navbarItem(
@@ -69,6 +73,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
       ),
     );
   }
+
   Widget navbarItem({
     required String label,
     required int index,
@@ -87,15 +92,15 @@ class _DashboardScreenState extends State<DashboardScreen> {
               navBarIcon,
               size: 28,
               color: currentIndex == index
-                  ? AppColors.greenBg
-                  : AppColors.blackTxt,
+                  ? context.colors.greenBg
+                  : context.colors.blackTxt,
             ),
             Text(
               label,
               style: TextStyle(
                 color: currentIndex == index
-                    ? AppColors.greenBg
-                    : AppColors.blackTxt,
+                    ? context.colors.greenBg
+                    : context.colors.blackTxt,
                 fontSize: 17,
                 fontWeight: currentIndex == index
                     ? FontWeight.w700

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:my_kharcha/constants/app_colors.dart';
+
+import 'package:my_kharcha/constants/app_colors_ext.dart';
+import 'package:my_kharcha/constants/theme_controller.dart';
 
 class SettingScreen extends StatefulWidget {
   const SettingScreen({super.key});
@@ -10,15 +12,14 @@ class SettingScreen extends StatefulWidget {
 }
 
 class _SettingScreenState extends State<SettingScreen> {
-  bool isSwitched = false;
   bool isSecondSwitched = false;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.appBg,
-      body: SingleChildScrollView(
-        child: SafeArea(
+      backgroundColor: context.colors.appBg,
+      body: SafeArea(
+        child: SingleChildScrollView(
           child: Padding(
             padding: const EdgeInsets.symmetric(
               horizontal: 20.0,
@@ -32,7 +33,7 @@ class _SettingScreenState extends State<SettingScreen> {
                     Text(
                       "Settings",
                       style: GoogleFonts.plusJakartaSans(
-                        color: AppColors.blackTxt,
+                        color: context.colors.blackTxt,
                         fontSize: 28,
                         fontWeight: FontWeight.w800,
                       ),
@@ -43,21 +44,24 @@ class _SettingScreenState extends State<SettingScreen> {
                   height: 90,
                   width: double.infinity,
                   decoration: BoxDecoration(
-                    color: AppColors.bottomNavBarBg,
+                    color: context.colors.bottomNavBarBg,
                     borderRadius: BorderRadius.circular(20),
-                    border: Border.all(color: AppColors.appBg),
+                    border: Border.all(color: context.colors.appBg),
                   ),
                   child: Row(
                     children: [
-                      CircleAvatar(
-                        backgroundColor: AppColors.lightGreen,
-                        radius: 26,
-                        child: Text(
-                          "MS",
-                          style: GoogleFonts.plusJakartaSans(
-                            color: AppColors.greenBg,
-                            fontSize: 22,
-                            fontWeight: FontWeight.w800,
+                      Padding(
+                        padding: const EdgeInsets.all(8.0),
+                        child: CircleAvatar(
+                          backgroundColor: context.colors.lightGreen,
+                          radius: 26,
+                          child: Text(
+                            "MS",
+                            style: GoogleFonts.plusJakartaSans(
+                              color: context.colors.greenBg,
+                              fontSize: 22,
+                              fontWeight: FontWeight.w800,
+                            ),
                           ),
                         ),
                       ),
@@ -71,7 +75,7 @@ class _SettingScreenState extends State<SettingScreen> {
                             Text(
                               "Muneeb Sheikh",
                               style: GoogleFonts.plusJakartaSans(
-                                color: AppColors.blackTxt,
+                                color: context.colors.blackTxt,
                                 fontSize: 17,
                                 fontWeight: FontWeight.w800,
                               ),
@@ -79,14 +83,14 @@ class _SettingScreenState extends State<SettingScreen> {
                             Text(
                               "Data saved on this device",
                               style: GoogleFonts.plusJakartaSans(
-                                color: AppColors.greyTxt,
+                                color: context.colors.greyTxt,
                                 fontSize: 13,
                               ),
                             ),
                           ],
                         ),
                       ),
-                      SizedBox(width: 10),
+                    
                       Padding(
                         padding: const EdgeInsets.symmetric(
                           vertical: 30,
@@ -97,7 +101,7 @@ class _SettingScreenState extends State<SettingScreen> {
                             Text(
                               "Edit",
                               style: GoogleFonts.plusJakartaSans(
-                                color: AppColors.greenBg,
+                                color: context.colors.greenBg,
                                 fontSize: 14,
                                 fontWeight: FontWeight.w700,
                               ),
@@ -112,7 +116,7 @@ class _SettingScreenState extends State<SettingScreen> {
                 Text(
                   "Preferences",
                   style: GoogleFonts.plusJakartaSans(
-                    color: AppColors.greyTxt,
+                    color: context.colors.greyTxt,
                     fontSize: 13,
                     fontWeight: FontWeight.w700,
                   ),
@@ -122,9 +126,9 @@ class _SettingScreenState extends State<SettingScreen> {
                   width: double.infinity,
                   padding: EdgeInsets.all(18),
                   decoration: BoxDecoration(
-                    color: AppColors.bottomNavBarBg,
+                    color: context.colors.bottomNavBarBg,
                     borderRadius: BorderRadius.circular(18),
-                    border: Border.all(color: AppColors.appBg),
+                    border: Border.all(color: context.colors.appBg),
                   ),
                   child: Column(
                     children: [
@@ -133,7 +137,7 @@ class _SettingScreenState extends State<SettingScreen> {
                           Text(
                             "Currency",
                             style: GoogleFonts.plusJakartaSans(
-                              color: AppColors.blackTxt,
+                              color: context.colors.blackTxt,
                               fontSize: 15,
                               fontWeight: FontWeight.w600,
                             ),
@@ -142,7 +146,7 @@ class _SettingScreenState extends State<SettingScreen> {
                           Text(
                             "Pakistani Rupee(Rs)",
                             style: GoogleFonts.plusJakartaSans(
-                              color: AppColors.greyTxt,
+                              color: context.colors.greyTxt,
                               fontSize: 14,
                               fontWeight: FontWeight.w400,
                             ),
@@ -150,7 +154,7 @@ class _SettingScreenState extends State<SettingScreen> {
                         ],
                       ),
                       Divider(
-                        color: AppColors.greyTxt,
+                        color: context.colors.greyTxt,
                         indent: 5,
                         endIndent: 5,
                         thickness: 0.5,
@@ -160,7 +164,7 @@ class _SettingScreenState extends State<SettingScreen> {
                           Text(
                             "Monthly budget",
                             style: GoogleFonts.plusJakartaSans(
-                              color: AppColors.blackTxt,
+                              color: context.colors.blackTxt,
                               fontSize: 15,
                               fontWeight: FontWeight.w600,
                             ),
@@ -169,7 +173,7 @@ class _SettingScreenState extends State<SettingScreen> {
                           Text(
                             "Rs 60,000",
                             style: GoogleFonts.plusJakartaSans(
-                              color: AppColors.greyTxt,
+                              color: context.colors.greyTxt,
                               fontSize: 14,
                               fontWeight: FontWeight.w400,
                             ),
@@ -177,13 +181,13 @@ class _SettingScreenState extends State<SettingScreen> {
                           SizedBox(width: 15),
                           Icon(
                             Icons.arrow_forward_ios,
-                            color: AppColors.greyTxt,
+                            color: context.colors.greyTxt,
                             size: 15,
                           ),
                         ],
                       ),
                       Divider(
-                        color: AppColors.greyTxt,
+                        color: context.colors.greyTxt,
                         indent: 5,
                         endIndent: 5,
                         thickness: 0.5,
@@ -193,7 +197,7 @@ class _SettingScreenState extends State<SettingScreen> {
                           Text(
                             "Categories",
                             style: GoogleFonts.plusJakartaSans(
-                              color: AppColors.blackTxt,
+                              color: context.colors.blackTxt,
                               fontSize: 15,
                               fontWeight: FontWeight.w600,
                             ),
@@ -202,7 +206,7 @@ class _SettingScreenState extends State<SettingScreen> {
                           Text(
                             "8",
                             style: GoogleFonts.plusJakartaSans(
-                              color: AppColors.greyTxt,
+                              color: context.colors.greyTxt,
                               fontSize: 14,
                               fontWeight: FontWeight.w400,
                             ),
@@ -210,13 +214,13 @@ class _SettingScreenState extends State<SettingScreen> {
                           SizedBox(width: 15),
                           Icon(
                             Icons.arrow_forward_ios,
-                            color: AppColors.greyTxt,
+                            color: context.colors.greyTxt,
                             size: 15,
                           ),
                         ],
                       ),
                       Divider(
-                        color: AppColors.greyTxt,
+                        color: context.colors.greyTxt,
                         indent: 5,
                         endIndent: 5,
                         thickness: 0.5,
@@ -226,48 +230,53 @@ class _SettingScreenState extends State<SettingScreen> {
                           Text(
                             "Dark mode",
                             style: GoogleFonts.plusJakartaSans(
-                              color: AppColors.blackTxt,
+                              color: context.colors.blackTxt,
                               fontSize: 15,
                               fontWeight: FontWeight.w600,
                             ),
                           ),
                           Spacer(),
-                          Container(
-                            width: 55,
-                            height: 30,
-                            decoration: BoxDecoration(
-                              color: isSwitched
-                                  ? AppColors.greenBg
-                                  : AppColors.greyTxt,
-                              borderRadius: BorderRadius.circular(30),
-                            ),
-                            child: GestureDetector(
-                              onTap: () {
-                                setState(() {
-                                  isSwitched = !isSwitched;
-                                });
-                              },
-                              child: AnimatedAlign(
-                                duration: const Duration(milliseconds: 200),
-                                alignment: isSwitched
-                                    ? Alignment.centerRight
-                                    : Alignment.centerLeft,
+                          ValueListenableBuilder<ThemeMode>(
+                            valueListenable: themeNotifier,
+                            builder: (context, mode, _) {
+                              final isDark = mode == ThemeMode.dark;
+
+                              return GestureDetector(
+                                onTap: () {
+                                  setTheme(!isDark);
+                                },
                                 child: Container(
-                                  width: 26,
-                                  height: 26,
-                                  margin: const EdgeInsets.all(2),
-                                  decoration: const BoxDecoration(
-                                    color: Colors.white,
-                                    shape: BoxShape.circle,
+                                  width: 55,
+                                  height: 30,
+                                  decoration: BoxDecoration(
+                                    color: isDark
+                                        ? context.colors.greenBg
+                                        : context.colors.greyTxt,
+                                    borderRadius: BorderRadius.circular(30),
+                                  ),
+                                  child: AnimatedAlign(
+                                    duration: const Duration(milliseconds: 200),
+                                    alignment: isDark
+                                        ? Alignment.centerRight
+                                        : Alignment.centerLeft,
+                                    child: Container(
+                                      width: 26,
+                                      height: 26,
+                                      margin: const EdgeInsets.all(2),
+                                      decoration: const BoxDecoration(
+                                        color: Colors.white,
+                                        shape: BoxShape.circle,
+                                      ),
+                                    ),
                                   ),
                                 ),
-                              ),
-                            ),
+                              );
+                            },
                           ),
                         ],
                       ),
                       Divider(
-                        color: AppColors.greyTxt,
+                        color: context.colors.greyTxt,
                         indent: 5,
                         endIndent: 5,
                         thickness: 0.5,
@@ -277,7 +286,7 @@ class _SettingScreenState extends State<SettingScreen> {
                           Text(
                             "Daily reminder",
                             style: GoogleFonts.plusJakartaSans(
-                              color: AppColors.blackTxt,
+                              color: context.colors.blackTxt,
                               fontSize: 15,
                               fontWeight: FontWeight.w600,
                             ),
@@ -288,8 +297,8 @@ class _SettingScreenState extends State<SettingScreen> {
                             height: 30,
                             decoration: BoxDecoration(
                               color: isSecondSwitched
-                                  ? AppColors.greenBg
-                                  : AppColors.greyTxt,
+                                  ? context.colors.greenBg
+                                  : context.colors.greyTxt,
                               borderRadius: BorderRadius.circular(30),
                             ),
                             child: GestureDetector(
@@ -322,7 +331,7 @@ class _SettingScreenState extends State<SettingScreen> {
                           Text(
                             "Every day at 9:00 PM",
                             style: GoogleFonts.plusJakartaSans(
-                              color: AppColors.greyTxt,
+                              color: context.colors.greyTxt,
                               fontSize: 13,
                               fontWeight: FontWeight.w400,
                             ),
@@ -338,7 +347,7 @@ class _SettingScreenState extends State<SettingScreen> {
                   child: Text(
                     "Your data",
                     style: GoogleFonts.plusJakartaSans(
-                      color: AppColors.greyTxt,
+                      color: context.colors.greyTxt,
                       fontSize: 13,
                       fontWeight: FontWeight.w700,
                     ),
@@ -349,9 +358,9 @@ class _SettingScreenState extends State<SettingScreen> {
                   width: double.infinity,
                   padding: EdgeInsets.all(18),
                   decoration: BoxDecoration(
-                    color: AppColors.bottomNavBarBg,
+                    color: context.colors.bottomNavBarBg,
                     borderRadius: BorderRadius.circular(18),
-                    border: Border.all(color: AppColors.appBg),
+                    border: Border.all(color: context.colors.appBg),
                   ),
                   child: Column(
                     children: [
@@ -360,7 +369,7 @@ class _SettingScreenState extends State<SettingScreen> {
                           Text(
                             "Export as CSV",
                             style: GoogleFonts.plusJakartaSans(
-                              color: AppColors.blackTxt,
+                              color: context.colors.blackTxt,
                               fontSize: 15,
                               fontWeight: FontWeight.w600,
                             ),
@@ -368,13 +377,13 @@ class _SettingScreenState extends State<SettingScreen> {
                           Spacer(),
                           Icon(
                             Icons.download,
-                            color: AppColors.greyTxt,
+                            color: context.colors.greyTxt,
                             size: 25,
                           ),
                         ],
                       ),
                       Divider(
-                        color: AppColors.greyTxt,
+                        color: context.colors.greyTxt,
                         indent: 5,
                         endIndent: 5,
                         thickness: 0.5,
@@ -384,7 +393,7 @@ class _SettingScreenState extends State<SettingScreen> {
                           Text(
                             "Logout",
                             style: GoogleFonts.plusJakartaSans(
-                              color: AppColors.blackTxt,
+                              color: context.colors.blackTxt,
                               fontSize: 15,
                               fontWeight: FontWeight.w600,
                             ),
@@ -392,13 +401,13 @@ class _SettingScreenState extends State<SettingScreen> {
                           Spacer(),
                           Icon(
                             Icons.logout,
-                            color: AppColors.greyTxt,
+                            color: context.colors.greyTxt,
                             size: 25,
                           ),
                         ],
                       ),
                       Divider(
-                        color: AppColors.greyTxt,
+                        color: context.colors.greyTxt,
                         indent: 5,
                         endIndent: 5,
                         thickness: 0.5,
@@ -425,7 +434,7 @@ class _SettingScreenState extends State<SettingScreen> {
                   child: Text(
                     "Kharcha 1.0",
                     style: GoogleFonts.plusJakartaSans(
-                      color: AppColors.greyTxt,
+                      color: context.colors.greyTxt,
                       fontSize: 12,
                       fontWeight: FontWeight.w500,
                     ),

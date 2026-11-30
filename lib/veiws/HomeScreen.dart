@@ -3,7 +3,8 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:my_kharcha/constants/app_colors.dart';
+import 'package:my_kharcha/constants/app_colors_ext.dart';
+
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -13,7 +14,6 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-
   List<Map<String, dynamic>> myList = [
     {
       'title': 'Biryani lunch',
@@ -56,29 +56,52 @@ class _HomeScreenState extends State<HomeScreen> {
       'bgColor': Color(0xFFEDE2FF),
     },
   ];
-  File? myImage ;
+  File? myImage;
 
   @override
   Widget build(BuildContext context) {
-
     return Scaffold(
-     floatingActionButton:  FloatingActionButton(
-       heroTag: UniqueKey(),
-       key: UniqueKey(),
-       onPressed: () async {
-         ImagePicker picker = ImagePicker();
-         XFile? image = await picker.pickImage(source: ImageSource.gallery);
-         if (image != null) {
-           myImage = File(image.path);
-           if (myImage != null){
-             print("Image Path ${myImage!.path}");
-             setState(() {});
-           }
-         }
-       } ,
-       child: Icon(Icons.browse_gallery),
-     ),
-      backgroundColor: AppColors.appBg,
+      floatingActionButton: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          FloatingActionButton(
+            heroTag: UniqueKey(),
+            key: UniqueKey(),
+            onPressed: () async {
+              ImagePicker picker = ImagePicker();
+              XFile? image = await picker.pickImage(
+                source: ImageSource.gallery,
+              );
+              if (image != null) {
+                myImage = File(image.path);
+                if (myImage != null) {
+                  print("Image Path ${myImage!.path}");
+                  setState(() {});
+                }
+              }
+            },
+            child: Icon(Icons.photo_album),
+          ),
+          SizedBox(height: 10),
+          FloatingActionButton(
+            heroTag: UniqueKey(),
+            key: UniqueKey(),
+            onPressed: () async {
+              ImagePicker picker = ImagePicker();
+              XFile? image = await picker.pickImage(source: ImageSource.camera);
+              if (image != null) {
+                myImage = File(image.path);
+                if (myImage != null) {
+                  print("Image Path ${myImage!.path}");
+                  setState(() {});
+                }
+              }
+            },
+            child: Icon(Icons.camera_alt),
+          ),
+        ],
+      ),
+      backgroundColor: context.colors.appBg,
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 15.0),
@@ -86,21 +109,21 @@ class _HomeScreenState extends State<HomeScreen> {
             children: [
               Row(
                 children: [
-                 myImage != null 
-                  ? CircleAvatar(
-                   backgroundColor: AppColors.lightGreen,
-                   radius: 38,
-                   child: CircleAvatar(
-                     radius: 32,
-                     backgroundImage: FileImage(myImage!),
-                   ),
-                 )
-                 : SizedBox.shrink(),
+                  myImage != null
+                      ? CircleAvatar(
+                          backgroundColor: context.colors.lightGreen,
+                          radius: 38,
+                          child: CircleAvatar(
+                            radius: 32,
+                            backgroundImage: FileImage(myImage!),
+                          ),
+                        )
+                      : SizedBox.shrink(),
                   RichText(
                     text: TextSpan(
                       text: "Good Morning",
                       style: GoogleFonts.plusJakartaSans(
-                        color: AppColors.greyTxt,
+                        color: context.colors.greyTxt,
                         fontSize: 14,
                         fontWeight: FontWeight.w500,
                       ),
@@ -108,7 +131,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         TextSpan(
                           text: "\nMuneeb Sheikh",
                           style: GoogleFonts.plusJakartaSans(
-                            color: AppColors.blackTxt,
+                            color: context.colors.blackTxt,
                             fontSize: 24,
                             fontWeight: FontWeight.w800,
                           ),
@@ -118,12 +141,12 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                   Spacer(),
                   CircleAvatar(
-                    backgroundColor: AppColors.lightGreen,
+                    backgroundColor: context.colors.lightGreen,
                     radius: 26,
                     child: Text(
                       "MS",
                       style: GoogleFonts.plusJakartaSans(
-                        color: AppColors.greenBg,
+                        color: context.colors.greenBg,
                         fontSize: 18,
                         fontWeight: FontWeight.w800,
                       ),
@@ -132,12 +155,12 @@ class _HomeScreenState extends State<HomeScreen> {
                 ],
               ),
               SizedBox(height: 20),
-              
+
               Container(
                 width: double.infinity,
                 height: 160,
                 decoration: BoxDecoration(
-                  color: AppColors.greenBg,
+                  color: context.colors.greenBg,
                   borderRadius: BorderRadius.circular(24),
                 ),
                 child: Padding(
@@ -148,7 +171,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       Text(
                         "October Spanding",
                         style: GoogleFonts.plusJakartaSans(
-                          color: AppColors.bottomNavBarBg,
+                          color: context.colors.bottomNavBarBg,
                           fontSize: 14,
                           fontWeight: FontWeight.w600,
                         ),
@@ -156,7 +179,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       Text(
                         "Rs. 40,000",
                         style: GoogleFonts.plusJakartaSans(
-                          color: AppColors.bottomNavBarBg,
+                          color: context.colors.bottomNavBarBg,
                           fontSize: 38,
                           fontWeight: FontWeight.w600,
                         ),
@@ -164,8 +187,8 @@ class _HomeScreenState extends State<HomeScreen> {
                       SizedBox(height: 10),
                       LinearProgressIndicator(
                         value: 0.67,
-                        color: AppColors.bottomNavBarBg,
-                        backgroundColor: AppColors.linearBarLight,
+                        color: context.colors.bottomNavBarBg,
+                        backgroundColor: context.colors.linearBarLight,
                         minHeight: 8,
                         borderRadius: BorderRadius.circular(20),
                       ),
@@ -174,7 +197,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           Text(
                             "67% of Rs 60,000 budget",
                             style: GoogleFonts.plusJakartaSans(
-                              color: AppColors.bottomNavBarBg,
+                              color: context.colors.bottomNavBarBg,
                               fontSize: 13,
                               fontWeight: FontWeight.w600,
                             ),
@@ -183,7 +206,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           Text(
                             "Rs. 20,000 left",
                             style: GoogleFonts.plusJakartaSans(
-                              color: AppColors.bottomNavBarBg,
+                              color: context.colors.bottomNavBarBg,
                               fontSize: 13,
                               fontWeight: FontWeight.w600,
                             ),
@@ -201,7 +224,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   Text(
                     "Recent",
                     style: GoogleFonts.plusJakartaSans(
-                      color: AppColors.blackTxt,
+                      color: context.colors.blackTxt,
                       fontSize: 18,
                       fontWeight: FontWeight.w800,
                     ),
@@ -210,7 +233,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   Text(
                     "See all",
                     style: GoogleFonts.plusJakartaSans(
-                      color: AppColors.greenBg,
+                      color: context.colors.greenBg,
                       fontSize: 14,
                       fontWeight: FontWeight.w700,
                     ),
@@ -224,9 +247,9 @@ class _HomeScreenState extends State<HomeScreen> {
                 child: Container(
                   padding: EdgeInsets.symmetric(horizontal: 12, vertical: 4),
                   decoration: BoxDecoration(
-                    color: Colors.white,
+                    color: context.colors.bottomNavBarBg,
                     borderRadius: BorderRadius.circular(18),
-                    border: Border.all(color: AppColors.appBg),
+                    border: Border.all(color: context.colors.appBg),
                   ),
                   child: ListView.builder(
                     itemCount: myList.length,
@@ -238,7 +261,9 @@ class _HomeScreenState extends State<HomeScreen> {
                           border: index == myList.length - 1
                               ? null
                               : Border(
-                                  bottom: BorderSide(color: AppColors.appBg),
+                                  bottom: BorderSide(
+                                    color: context.colors.appBg,
+                                  ),
                                 ),
                         ),
                         child: Row(
@@ -266,7 +291,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                     style: GoogleFonts.plusJakartaSans(
                                       fontSize: 13,
                                       fontWeight: FontWeight.w700,
-                                      color: AppColors.blackTxt,
+                                      color: context.colors.greyTxt,
                                     ),
                                   ),
                                   SizedBox(height: 3),
@@ -274,7 +299,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                     item['subtitle'],
                                     style: GoogleFonts.plusJakartaSans(
                                       fontSize: 10,
-                                      color: AppColors.greyTxt,
+                                      color: context.colors.greyTxt,
                                     ),
                                   ),
                                 ],
@@ -285,10 +310,9 @@ class _HomeScreenState extends State<HomeScreen> {
                               style: GoogleFonts.plusJakartaSans(
                                 fontSize: 12,
                                 fontWeight: FontWeight.w800,
-                                color: AppColors.blackTxt,
+                                color: context.colors.greyTxt,
                               ),
                             ),
-                            
                           ],
                         ),
                       );
@@ -296,9 +320,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                 ),
               ),
-
             ],
-
           ),
         ),
       ),

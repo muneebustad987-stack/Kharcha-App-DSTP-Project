@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:my_kharcha/constants/app_colors.dart';
+
+import 'package:my_kharcha/constants/app_colors_ext.dart';
 
 class ExpensesScreen extends StatefulWidget {
   const ExpensesScreen({super.key});
@@ -23,46 +24,49 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
     'Shopping',
     'Entertainment',
     'Daraz order',
-    'Cinema tickets'
+    'Cinema tickets',
   ];
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.appBg,
+      backgroundColor: context.colors.appBg,
       body: SingleChildScrollView(
         child: SafeArea(
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 10.0),
+            padding: const EdgeInsets.symmetric(
+              horizontal: 20.0,
+              vertical: 10.0,
+            ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
                   "Expenses",
                   style: GoogleFonts.plusJakartaSans(
-                    color: AppColors.blackTxt,
+                    color: context.colors.blackTxt,
                     fontSize: 28,
                     fontWeight: FontWeight.w800,
                   ),
                 ),
-        
+
                 const SizedBox(height: 10),
-        
+
                 TextField(
                   controller: searchController,
                   textInputAction: TextInputAction.search,
                   focusNode: searchFocus,
                   keyboardType: TextInputType.text,
-                  style: const TextStyle(color: AppColors.greyTxt),
+                  style:  TextStyle(color: context.colors.greyTxt),
                   decoration: InputDecoration(
-                    fillColor: AppColors.bottomNavBarBg,
+                    fillColor: context.colors.bottomNavBarBg,
                     filled: true,
-                    prefixIcon: const Icon(
+                    prefixIcon:  Icon(
                       Icons.search,
-                      color: AppColors.greyTxt,
+                      color: context.colors.greyTxt,
                     ),
                     hintText: "Search expenses",
-                    hintStyle: const TextStyle(color: AppColors.greyTxt),
+                    hintStyle:  TextStyle(color: context.colors.greyTxt),
                     enabledBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12.0),
                       borderSide: const BorderSide(
@@ -72,8 +76,8 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
                     ),
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12.0),
-                      borderSide: const BorderSide(
-                        color: AppColors.greyTxt,
+                      borderSide:  BorderSide(
+                        color: context.colors.greyTxt,
                         width: 2.0,
                       ),
                     ),
@@ -85,29 +89,29 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
                 SizedBox(height: 15),
                 Row(
                   children: [
-                    const Icon(
+                     Icon(
                       Icons.arrow_back_ios,
-                      color: AppColors.greyTxt,
+                      color: context.colors.greyTxt,
                       size: 18,
                     ),
                     Text(
                       "October 2026",
                       style: GoogleFonts.plusJakartaSans(
-                        color: AppColors.blackTxt,
+                        color: context.colors.blackTxt,
                         fontSize: 15,
                         fontWeight: FontWeight.w700,
                       ),
                     ),
                     Icon(
                       Icons.arrow_forward_ios,
-                      color: AppColors.greyTxt,
+                      color: context.colors.greyTxt,
                       size: 18,
                     ),
                     Spacer(),
                     Text(
                       "Total Rs 40,000",
                       style: GoogleFonts.plusJakartaSans(
-                        color: AppColors.greenBg,
+                        color: context.colors.greenBg,
                         fontSize: 15,
                         fontWeight: FontWeight.w700,
                       ),
@@ -135,18 +139,18 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
                           ),
                           decoration: BoxDecoration(
                             color: selectedIndex == index
-                                ? AppColors.blackTxt
-                                : AppColors.bottomNavBarBg,
+                                ? context.colors.blackTxt
+                                : context.colors.bottomNavBarBg,
                             borderRadius: BorderRadius.circular(30),
-                            border: Border.all(color: AppColors.greyTxt),
+                            border: Border.all(color: context.colors.greyTxt),
                           ),
                           child: Center(
                             child: Text(
                               categories[index],
                               style: GoogleFonts.plusJakartaSans(
                                 color: selectedIndex == index
-                                    ? AppColors.bottomNavBarBg
-                                    : AppColors.blackTxt,
+                                    ? context.colors.bottomNavBarBg
+                                    : context.colors.blackTxt,
                                 fontSize: 14,
                                 fontWeight: FontWeight.w600,
                               ),
@@ -163,7 +167,7 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
                     Text(
                       "Today",
                       style: GoogleFonts.plusJakartaSans(
-                        color: AppColors.greyTxt,
+                        color: context.colors.greyTxt,
                         fontSize: 13,
                         fontWeight: FontWeight.w700,
                       ),
@@ -172,7 +176,7 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
                     Text(
                       "Rs 1,470",
                       style: GoogleFonts.plusJakartaSans(
-                        color: AppColors.greyTxt,
+                        color: context.colors.greyTxt,
                         fontSize: 13,
                         fontWeight: FontWeight.w700,
                       ),
@@ -184,9 +188,9 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
                   width: double.infinity,
                   padding: EdgeInsets.all(18.0),
                   decoration: BoxDecoration(
-                    color: AppColors.bottomNavBarBg,
+                    color: context.colors.bottomNavBarBg,
                     borderRadius: BorderRadius.circular(14),
-                    border: Border.all(color: AppColors.appBg),
+                    border: Border.all(color: context.colors.appBg),
                   ),
                   child: Column(
                     children: [
@@ -212,7 +216,7 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
                               Text(
                                 "Biryani lunch",
                                 style: GoogleFonts.plusJakartaSans(
-                                  color: AppColors.blackTxt,
+                                  color: context.colors.blackTxt,
                                   fontSize: 15,
                                   fontWeight: FontWeight.w600,
                                 ),
@@ -220,7 +224,7 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
                               Text(
                                 "Food.1:15 PM",
                                 style: GoogleFonts.plusJakartaSans(
-                                  color: AppColors.greyTxt,
+                                  color: context.colors.greyTxt,
                                   fontSize: 13,
                                   fontWeight: FontWeight.w400,
                                 ),
@@ -231,7 +235,7 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
                           Text(
                             "Rs 850",
                             style: GoogleFonts.plusJakartaSans(
-                              color: AppColors.blackTxt,
+                              color: context.colors.blackTxt,
                               fontSize: 15,
                               fontWeight: FontWeight.w700,
                             ),
@@ -239,7 +243,7 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
                         ],
                       ),
                       Divider(
-                        color: AppColors.greyTxt,
+                        color: context.colors.greyTxt,
                         indent: 5,
                         endIndent: 5,
                         thickness: 0.5,
@@ -266,7 +270,7 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
                               Text(
                                 "Careem ride",
                                 style: GoogleFonts.plusJakartaSans(
-                                  color: AppColors.blackTxt,
+                                  color: context.colors.blackTxt,
                                   fontSize: 15,
                                   fontWeight: FontWeight.w600,
                                 ),
@@ -274,7 +278,7 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
                               Text(
                                 "Transport.9:40 AM",
                                 style: GoogleFonts.plusJakartaSans(
-                                  color: AppColors.greyTxt,
+                                  color: context.colors.greyTxt,
                                   fontSize: 13,
                                   fontWeight: FontWeight.w400,
                                 ),
@@ -285,7 +289,7 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
                           Text(
                             "Rs 620",
                             style: GoogleFonts.plusJakartaSans(
-                              color: AppColors.blackTxt,
+                              color: context.colors.blackTxt,
                               fontSize: 15,
                               fontWeight: FontWeight.w700,
                             ),
@@ -301,7 +305,7 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
                     Text(
                       "Yesterday",
                       style: GoogleFonts.plusJakartaSans(
-                        color: AppColors.greyTxt,
+                        color: context.colors.greyTxt,
                         fontSize: 13,
                         fontWeight: FontWeight.w700,
                       ),
@@ -310,7 +314,7 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
                     Text(
                       "Rs 4,140",
                       style: GoogleFonts.plusJakartaSans(
-                        color: AppColors.greyTxt,
+                        color: context.colors.greyTxt,
                         fontSize: 13,
                         fontWeight: FontWeight.w700,
                       ),
@@ -322,9 +326,9 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
                   width: double.infinity,
                   padding: EdgeInsets.all(18.0),
                   decoration: BoxDecoration(
-                    color: AppColors.bottomNavBarBg,
+                    color: context.colors.bottomNavBarBg,
                     borderRadius: BorderRadius.circular(14),
-                    border: Border.all(color: AppColors.appBg),
+                    border: Border.all(color: context.colors.appBg),
                   ),
                   child: Column(
                     children: [
@@ -350,7 +354,7 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
                               Text(
                                 "Pharmacy",
                                 style: GoogleFonts.plusJakartaSans(
-                                  color: AppColors.blackTxt,
+                                  color: context.colors.blackTxt,
                                   fontSize: 15,
                                   fontWeight: FontWeight.w600,
                                 ),
@@ -358,7 +362,7 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
                               Text(
                                 "Health.6:30 PM",
                                 style: GoogleFonts.plusJakartaSans(
-                                  color: AppColors.greyTxt,
+                                  color: context.colors.greyTxt,
                                   fontSize: 13,
                                   fontWeight: FontWeight.w400,
                                 ),
@@ -369,7 +373,7 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
                           Text(
                             "Rs 940",
                             style: GoogleFonts.plusJakartaSans(
-                              color: AppColors.blackTxt,
+                              color: context.colors.blackTxt,
                               fontSize: 15,
                               fontWeight: FontWeight.w700,
                             ),
@@ -377,7 +381,7 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
                         ],
                       ),
                       Divider(
-                        color: AppColors.greyTxt,
+                        color: context.colors.greyTxt,
                         indent: 5,
                         endIndent: 5,
                         thickness: 0.5,
@@ -404,7 +408,7 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
                               Text(
                                 "Daraz order",
                                 style: GoogleFonts.plusJakartaSans(
-                                  color: AppColors.blackTxt,
+                                  color: context.colors.blackTxt,
                                   fontSize: 15,
                                   fontWeight: FontWeight.w600,
                                 ),
@@ -412,7 +416,7 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
                               Text(
                                 "Shopping.2:10 PM",
                                 style: GoogleFonts.plusJakartaSans(
-                                  color: AppColors.greyTxt,
+                                  color: context.colors.greyTxt,
                                   fontSize: 13,
                                   fontWeight: FontWeight.w400,
                                 ),
@@ -423,7 +427,7 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
                           Text(
                             "Rs 3,200",
                             style: GoogleFonts.plusJakartaSans(
-                              color: AppColors.blackTxt,
+                              color: context.colors.blackTxt,
                               fontSize: 15,
                               fontWeight: FontWeight.w700,
                             ),
@@ -437,18 +441,18 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
                 Row(
                   children: [
                     Text(
-                      "Yesterday",
+                      "28 Sep",
                       style: GoogleFonts.plusJakartaSans(
-                        color: AppColors.greyTxt,
+                        color: context.colors.greyTxt,
                         fontSize: 13,
                         fontWeight: FontWeight.w700,
                       ),
                     ),
                     Spacer(),
                     Text(
-                      "Rs 4,140",
+                      "Rs 9,000",
                       style: GoogleFonts.plusJakartaSans(
-                        color: AppColors.greyTxt,
+                        color: context.colors.greyTxt,
                         fontSize: 13,
                         fontWeight: FontWeight.w700,
                       ),
@@ -460,9 +464,9 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
                   width: double.infinity,
                   padding: EdgeInsets.all(18.0),
                   decoration: BoxDecoration(
-                    color: AppColors.bottomNavBarBg,
+                    color: context.colors.bottomNavBarBg,
                     borderRadius: BorderRadius.circular(14),
-                    border: Border.all(color: AppColors.appBg),
+                    border: Border.all(color: context.colors.appBg),
                   ),
                   child: Column(
                     children: [
@@ -488,7 +492,7 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
                               Text(
                                 "K-Electric bill",
                                 style: GoogleFonts.plusJakartaSans(
-                                  color: AppColors.blackTxt,
+                                  color: context.colors.blackTxt,
                                   fontSize: 15,
                                   fontWeight: FontWeight.w600,
                                 ),
@@ -496,7 +500,7 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
                               Text(
                                 "Bills.11:00 AM",
                                 style: GoogleFonts.plusJakartaSans(
-                                  color: AppColors.greyTxt,
+                                  color: context.colors.greyTxt,
                                   fontSize: 13,
                                   fontWeight: FontWeight.w400,
                                 ),
@@ -507,7 +511,7 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
                           Text(
                             "Rs 7,400",
                             style: GoogleFonts.plusJakartaSans(
-                              color: AppColors.blackTxt,
+                              color: context.colors.blackTxt,
                               fontSize: 15,
                               fontWeight: FontWeight.w700,
                             ),
@@ -515,7 +519,7 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
                         ],
                       ),
                       Divider(
-                        color: AppColors.greyTxt,
+                        color: context.colors.greyTxt,
                         indent: 5,
                         endIndent: 5,
                         thickness: 0.5,
@@ -542,7 +546,7 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
                               Text(
                                 "Cinema tickets",
                                 style: GoogleFonts.plusJakartaSans(
-                                  color: AppColors.blackTxt,
+                                  color: context.colors.blackTxt,
                                   fontSize: 15,
                                   fontWeight: FontWeight.w600,
                                 ),
@@ -550,7 +554,7 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
                               Text(
                                 "Fun.8:00 PM",
                                 style: GoogleFonts.plusJakartaSans(
-                                  color: AppColors.greyTxt,
+                                  color: context.colors.greyTxt,
                                   fontSize: 13,
                                   fontWeight: FontWeight.w400,
                                 ),
@@ -561,7 +565,7 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
                           Text(
                             "Rs 1,600",
                             style: GoogleFonts.plusJakartaSans(
-                              color: AppColors.blackTxt,
+                              color: context.colors.blackTxt,
                               fontSize: 15,
                               fontWeight: FontWeight.w700,
                             ),

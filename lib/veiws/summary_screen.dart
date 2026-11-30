@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:fl_chart/fl_chart.dart';
-import 'package:my_kharcha/constants/app_colors.dart';
+import 'package:my_kharcha/constants/app_colors_ext.dart';
 
 class SummaryScreen extends StatefulWidget {
   const SummaryScreen({super.key});
@@ -19,11 +19,13 @@ class _SummaryScreenState extends State<SummaryScreen> {
     {'name': 'Health', 'value': 6.0, 'color': Color(0xFFFF414D)},
     {'name': 'Fun', 'value': 8.0, 'color': Color(0xFF12BFA5)},
   ];
+  int selectedIndex = 1;
 
+  List<String> items = ["Week", "Month", "Year"];
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.appBg,
+      backgroundColor: context.colors.appBg,
       body: SafeArea(
         child: SingleChildScrollView(
           child: Padding(
@@ -34,93 +36,76 @@ class _SummaryScreenState extends State<SummaryScreen> {
                 Text(
                   "Summary",
                   style: GoogleFonts.plusJakartaSans(
-                    color: AppColors.blackTxt,
+                    color: context.colors.blackTxt,
                     fontSize: 28,
                     fontWeight: FontWeight.w800,
                   ),
                 ),
 
-                const SizedBox(height: 10),
+                SizedBox(height: 10),
 
-                // Week Month Year Selector
                 Container(
+                  height: 46,
                   width: double.infinity,
-                  height: 44,
+                  padding: EdgeInsets.all(4),
                   decoration: BoxDecoration(
-                    color: Colors.grey.shade300,
-                    borderRadius: BorderRadius.circular(12),
+                    color: context.colors.bottomNavBarBg,
+                    borderRadius: BorderRadius.circular(13),
+                    border: Border.all(color: Colors.grey.shade300),
                   ),
                   child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      const Padding(padding: EdgeInsets.all(1.0)),
+                    children: List.generate(items.length, (index) {
+                      bool isSelected = selectedIndex == index;
 
-                      SizedBox(
-                        width: 90,
-                        height: 30,
-                        child: Text(
-                          "Week",
-                          style: GoogleFonts.plusJakartaSans(
-                            color: AppColors.greyTxt,
-                            fontSize: 14,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      ),
-
-                      Container(
-                        width: 90,
-                        height: 30,
-                        decoration: BoxDecoration(
-                          color: AppColors.bottomNavBarBg,
-                          borderRadius: BorderRadius.circular(14),
-                        ),
-                        child: Center(
-                          child: Text(
-                            "Month",
-                            style: GoogleFonts.plusJakartaSans(
-                              color: AppColors.blackTxt,
-                              fontSize: 14,
-                              fontWeight: FontWeight.w600,
+                      return Expanded(
+                        child: GestureDetector(
+                          onTap: () {
+                            setState(() {
+                              selectedIndex = index;
+                            });
+                          },
+                          child: Container(
+                            alignment: Alignment.center,
+                            decoration: BoxDecoration(
+                              color: isSelected
+                                  ? context.colors.lightGreen
+                                  : Colors.transparent,
+                              borderRadius: BorderRadius.circular(20),
+                            ),
+                            child: Text(
+                              items[index],
+                              style: GoogleFonts.plusJakartaSans(
+                                fontSize: 14,
+                                fontWeight: isSelected
+                                    ? FontWeight.w500
+                                    : FontWeight.w400,
+                                color: isSelected
+                                    ? Colors.black
+                                    : context.colors.greyTxt,
+                              ),
                             ),
                           ),
                         ),
-                      ),
-
-                      SizedBox(
-                        width: 90,
-                        height: 30,
-                        child: Center(
-                          child: Text(
-                            "Year",
-                            style: GoogleFonts.plusJakartaSans(
-                              color: AppColors.greyTxt,
-                              fontSize: 14,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
+                      );
+                    }),
                   ),
                 ),
 
-                const SizedBox(height: 10),
+                SizedBox(height: 10),
 
-                // Month Selector
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Icon(
                       Icons.arrow_back_ios,
-                      color: AppColors.greyTxt,
+                      color: context.colors.greyTxt,
                       size: 20,
                     ),
 
                     Text(
                       "October 2026",
                       style: GoogleFonts.plusJakartaSans(
-                        color: AppColors.blackTxt,
+                        color: context.colors.blackTxt,
                         fontSize: 16,
                         fontWeight: FontWeight.w600,
                       ),
@@ -128,7 +113,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
 
                     Icon(
                       Icons.arrow_forward_ios,
-                      color: AppColors.greyTxt,
+                      color: context.colors.greyTxt,
                       size: 20,
                     ),
                   ],
@@ -136,13 +121,12 @@ class _SummaryScreenState extends State<SummaryScreen> {
 
                 const SizedBox(height: 10),
 
-                // Donut Chart
                 Container(
                   height: 160,
                   width: double.infinity,
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
-                    color: Colors.white,
+                    color: context.colors.bottomNavBarBg,
                     borderRadius: BorderRadius.circular(20),
                     border: Border.all(color: Colors.grey.shade300),
                   ),
@@ -181,12 +165,12 @@ class _SummaryScreenState extends State<SummaryScreen> {
                                   ),
                                 ),
 
-                                const Text(
+                                Text(
                                   'Rs 40,000',
                                   style: TextStyle(
                                     fontSize: 17,
                                     fontWeight: FontWeight.bold,
-                                    color: Color(0xFF17243A),
+                                    color: context.colors.blackTxt,
                                   ),
                                 ),
                               ],
@@ -219,7 +203,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                                   Expanded(
                                     child: Text(
                                       expense['name'],
-                                      style: const TextStyle(
+                                      style: GoogleFonts.plusJakartaSans(
                                         fontSize: 11,
                                         fontWeight: FontWeight.w500,
                                       ),
@@ -228,7 +212,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
 
                                   Text(
                                     '${(expense['value'] as double).toInt()}%',
-                                    style: const TextStyle(
+                                    style: GoogleFonts.plusJakartaSans(
                                       fontSize: 11,
                                       fontWeight: FontWeight.bold,
                                     ),
@@ -249,7 +233,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                   width: double.infinity,
                   padding: const EdgeInsets.all(18),
                   decoration: BoxDecoration(
-                    color: Colors.white,
+                    color: context.colors.bottomNavBarBg,
                     borderRadius: BorderRadius.circular(26),
                     border: Border.all(color: Colors.grey.shade300),
                   ),
@@ -263,7 +247,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                             style: GoogleFonts.plusJakartaSans(
                               fontSize: 17,
                               fontWeight: FontWeight.w800,
-                              color: AppColors.blackTxt,
+                              color: context.colors.greyTxt,
                             ),
                           ),
 
@@ -271,7 +255,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                             'Highest: Week 2',
                             style: GoogleFonts.plusJakartaSans(
                               fontSize: 14,
-                              color: AppColors.greyTxt,
+                              color: context.colors.greyTxt,
                               fontWeight: FontWeight.w600,
                             ),
                           ),
@@ -291,7 +275,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                                       children: [
                                         Text(
                                           '8.2k',
-                                          style: TextStyle(
+                                          style: GoogleFonts.plusJakartaSans(
                                             fontSize: 13,
                                             fontWeight: FontWeight.bold,
                                           ),
@@ -302,8 +286,9 @@ class _SummaryScreenState extends State<SummaryScreen> {
                                         Container(
                                           height: 80,
                                           width: 48,
-                                          decoration: const BoxDecoration(
-                                            color: AppColors.linearBarLight,
+                                          decoration: BoxDecoration(
+                                            color:
+                                                context.colors.linearBarLight,
                                             borderRadius: BorderRadius.vertical(
                                               top: Radius.circular(12),
                                             ),
@@ -317,21 +302,21 @@ class _SummaryScreenState extends State<SummaryScreen> {
                                     child: Column(
                                       mainAxisAlignment: MainAxisAlignment.end,
                                       children: [
-                                        const Text(
+                                        Text(
                                           '11.4k',
-                                          style: TextStyle(
+                                          style: GoogleFonts.plusJakartaSans(
                                             fontSize: 13,
                                             fontWeight: FontWeight.bold,
                                           ),
                                         ),
 
-                                        const SizedBox(height: 7),
+                                        SizedBox(height: 7),
 
                                         Container(
                                           height: 110,
                                           width: 48,
-                                          decoration: const BoxDecoration(
-                                            color: AppColors.greenBg,
+                                          decoration: BoxDecoration(
+                                            color: context.colors.greenBg,
                                             borderRadius: BorderRadius.vertical(
                                               top: Radius.circular(12),
                                             ),
@@ -345,9 +330,9 @@ class _SummaryScreenState extends State<SummaryScreen> {
                                     child: Column(
                                       mainAxisAlignment: MainAxisAlignment.end,
                                       children: [
-                                        const Text(
+                                        Text(
                                           '9.8k',
-                                          style: TextStyle(
+                                          style: GoogleFonts.plusJakartaSans(
                                             fontSize: 13,
                                             fontWeight: FontWeight.bold,
                                           ),
@@ -358,8 +343,9 @@ class _SummaryScreenState extends State<SummaryScreen> {
                                         Container(
                                           height: 95,
                                           width: 48,
-                                          decoration: const BoxDecoration(
-                                            color: AppColors.linearBarLight,
+                                          decoration: BoxDecoration(
+                                            color:
+                                                context.colors.linearBarLight,
                                             borderRadius: BorderRadius.vertical(
                                               top: Radius.circular(12),
                                             ),
@@ -373,21 +359,22 @@ class _SummaryScreenState extends State<SummaryScreen> {
                                     child: Column(
                                       mainAxisAlignment: MainAxisAlignment.end,
                                       children: [
-                                        const Text(
+                                        Text(
                                           '10.6k',
-                                          style: TextStyle(
+                                          style: GoogleFonts.plusJakartaSans(
                                             fontSize: 13,
                                             fontWeight: FontWeight.bold,
                                           ),
                                         ),
 
-                                        const SizedBox(height: 7),
+                                        SizedBox(height: 7),
 
                                         Container(
                                           height: 105,
                                           width: 48,
-                                          decoration: const BoxDecoration(
-                                            color: AppColors.linearBarLight,
+                                          decoration: BoxDecoration(
+                                            color:
+                                                context.colors.linearBarLight,
                                             borderRadius: BorderRadius.vertical(
                                               top: Radius.circular(12),
                                             ),
@@ -399,7 +386,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                                 ],
                               ),
                             ),
-                            Divider(height: 1, color: AppColors.greyTxt),
+                            Divider(height: 1, color: context.colors.greyTxt),
                             Row(
                               children: [
                                 Expanded(
@@ -409,7 +396,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                                       style: GoogleFonts.plusJakartaSans(
                                         fontSize: 12,
                                         fontWeight: FontWeight.w600,
-                                        color: AppColors.greyTxt,
+                                        color: context.colors.greyTxt,
                                       ),
                                     ),
                                   ),
@@ -422,7 +409,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                                       style: GoogleFonts.plusJakartaSans(
                                         fontSize: 12,
                                         fontWeight: FontWeight.w600,
-                                        color: AppColors.greyTxt,
+                                        color: context.colors.greyTxt,
                                       ),
                                     ),
                                   ),
@@ -435,7 +422,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                                       style: GoogleFonts.plusJakartaSans(
                                         fontSize: 12,
                                         fontWeight: FontWeight.w600,
-                                        color: AppColors.greyTxt,
+                                        color: context.colors.greyTxt,
                                       ),
                                     ),
                                   ),
@@ -448,7 +435,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                                       style: GoogleFonts.plusJakartaSans(
                                         fontSize: 12,
                                         fontWeight: FontWeight.w600,
-                                        color: AppColors.greyTxt,
+                                        color: context.colors.greyTxt,
                                       ),
                                     ),
                                   ),
