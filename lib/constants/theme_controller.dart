@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 const String _themeKey = 'is_dark_mode';
@@ -10,7 +11,6 @@ Future<void> loadTheme() async {
   final isDark = prefs.getBool(_themeKey) ?? false;
   themeNotifier.value = isDark ? ThemeMode.dark : ThemeMode.light;
 }
-
 
 Future<void> setTheme(bool isDark) async {
   themeNotifier.value = isDark ? ThemeMode.dark : ThemeMode.light;

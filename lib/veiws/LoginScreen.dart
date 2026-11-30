@@ -251,7 +251,7 @@ class LoginPage extends StatelessWidget {
                             borderRadius: BorderRadiusGeometry.circular(15),
                           ),
                         ),
-                        onPressed: controller.onGoogleSignIn,
+                        onPressed: controller.GoogleSignIn,
                         child: Text(
                           "Continue With Google",
                           style: GoogleFonts.plusJakartaSans(
@@ -275,7 +275,7 @@ class LoginPage extends StatelessWidget {
                           ),
                         ),
                         TextButton(
-                          onPressed: controller.goToSignup,
+                          onPressed: controller.GoogleSignIn,
                           child: Text(
                             "Create account",
                             style: GoogleFonts.plusJakartaSans(

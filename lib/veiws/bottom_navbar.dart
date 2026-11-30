@@ -7,6 +7,8 @@ import 'package:my_kharcha/veiws/expenses_screen.dart';
 import 'package:my_kharcha/veiws/setting_screen.dart';
 import 'package:my_kharcha/veiws/summary_screen.dart';
 
+import 'open_map.dart';
+
 class DashboardScreen extends StatefulWidget {
   const DashboardScreen({super.key});
 
@@ -20,6 +22,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
     ExpensesScreen(),
     SummaryScreen(),
     SettingScreen(),
+    OpenMap(),
   ];
   int currentIndex = 0;
 
@@ -67,13 +70,17 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 navBarIcon: Icons.bar_chart,
               ),
               navbarItem(label: 'Settings', index: 3, navBarIcon: Icons.tune),
+              navbarItem(
+                label: 'Map',
+                index: 4,
+                navBarIcon: Icons.public,
+              ),
             ],
           ),
         ),
       ),
     );
   }
-
   Widget navbarItem({
     required String label,
     required int index,
@@ -90,7 +97,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
           children: [
             Icon(
               navBarIcon,
-              size: 28,
+              size: 26,
               color: currentIndex == index
                   ? context.colors.greenBg
                   : context.colors.blackTxt,
@@ -101,7 +108,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 color: currentIndex == index
                     ? context.colors.greenBg
                     : context.colors.blackTxt,
-                fontSize: 17,
+                fontSize: 12,
                 fontWeight: currentIndex == index
                     ? FontWeight.w700
                     : FontWeight.w400,

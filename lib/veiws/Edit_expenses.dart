@@ -314,6 +314,10 @@ class _EditExpensesState extends State<EditExpenses> {
                     context: context,
                     builder: (context) {
                       return AlertDialog(
+                        icon: Icon (Icons.delete,
+                          color: Colors.red,
+                          size: 40,
+                        ),
                         title: Text(
                           "Delete this expense?",
                           style: GoogleFonts.plusJakartaSans(

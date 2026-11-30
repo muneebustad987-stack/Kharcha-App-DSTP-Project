@@ -5,23 +5,15 @@ import 'package:my_kharcha/veiws/Signup_Screen.dart';
 import 'package:my_kharcha/veiws/bottom_navbar.dart';
 
 class LoginController extends GetxController {
-  // ---------------------------------------------------------------------------
-  // Text & focus controllers (not reactive, they manage their own state)
-  // ---------------------------------------------------------------------------
+
+  final RxBool isProtected = true.obs;
+  final RxBool isLoading = false.obs;
+
   final TextEditingController emailController = TextEditingController();
   final TextEditingController passController = TextEditingController();
   final FocusNode emailFocus = FocusNode();
   final FocusNode passFocus = FocusNode();
 
-  // ---------------------------------------------------------------------------
-  // Reactive state
-  // ---------------------------------------------------------------------------
-  final RxBool isProtected = true.obs; // password hidden / visible
-  final RxBool isLoading = false.obs; // login button loading state
-
-  // ---------------------------------------------------------------------------
-  // Lifecycle
-  // ---------------------------------------------------------------------------
   @override
   void onClose() {
     emailController.dispose();
@@ -36,6 +28,7 @@ class LoginController extends GetxController {
   }
 
   void onEmailFocus() => passFocus.requestFocus();
+
   void onForgotPassword() => passController.clear();
 
   Future<void> login() async {
@@ -43,22 +36,26 @@ class LoginController extends GetxController {
     isLoading.value = true;
     await Future.delayed(const Duration(seconds: 3));
     Get.snackbar(
-      'Success',
-      'Logged in successfully',
+      'Welcome Back',
+      'Muneeb Sheikh',
       snackPosition: SnackPosition.TOP,
       margin: const EdgeInsets.all(12),
-      borderRadius: 12,
-      duration: const Duration(seconds: 2),
-      icon: const Icon(Icons.check_circle, color: Colors.white),
+      borderRadius: 15,
     );
 
     Get.to(() => const HomeScreen());
-
     isLoading.value = false;
-
     Get.to(() => const DashboardScreen());
   }
 
-  void onGoogleSignIn() {}
-  void goToSignup() => Get.to(() => const SignupScreen());
+  Future<void> GoogleSignIn() async {
+    await Future.delayed(const Duration(seconds: 2));
+    Get.snackbar(
+      'Google SignIn',
+      'is not available',
+      snackPosition: SnackPosition.TOP,
+      margin: const EdgeInsets.all(12),
+      borderRadius: 15,
+    );
+  }
 }
