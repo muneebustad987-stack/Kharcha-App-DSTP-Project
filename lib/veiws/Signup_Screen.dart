@@ -170,7 +170,9 @@ class _SignupScreenState extends State<SignupScreen> {
                     SizedBox(height: 20),
                     Text(
                       "Password",
-                      style: TextStyle(color: context.colors.greyTxt),
+                      style: GoogleFonts.plusJakartaSans(
+                        color: context.colors.greyTxt,
+                      ),
                     ),
                     SizedBox(height: 10),
                     TextField(
@@ -237,7 +239,7 @@ class _SignupScreenState extends State<SignupScreen> {
                           ),
                           Text(
                             "Terms",
-                            style: TextStyle(
+                            style: GoogleFonts.plusJakartaSans(
                               color: context.colors.blackTxt,
                               fontSize: 15,
                               fontWeight: FontWeight.w800,
@@ -254,7 +256,7 @@ class _SignupScreenState extends State<SignupScreen> {
                           SizedBox(width: 3),
                           Text(
                             "Privacy Policy.",
-                            style: TextStyle(
+                            style: GoogleFonts.plusJakartaSans(
                               color: context.colors.blackTxt,
                               fontSize: 15,
                               fontWeight: FontWeight.w800,

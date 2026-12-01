@@ -4,12 +4,17 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:my_kharcha/constants/app_colors_ext.dart';
 import 'package:my_kharcha/constants/controller/login_controller.dart';
 
-class LoginPage extends StatelessWidget {
+class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
 
   @override
+  State<LoginPage> createState() => _LoginPageState();
+}
+
+class _LoginPageState extends State<LoginPage> {
+  @override
   Widget build(BuildContext context) {
-    final controller = Get.put(LoginController());
+    var controller = Get.put(LoginController());
 
     return Scaffold(
       backgroundColor: context.colors.appBg,
@@ -196,6 +201,7 @@ class LoginPage extends StatelessWidget {
                                       style: GoogleFonts.plusJakartaSans(
                                         color: context.colors.appBg,
                                         fontSize: 20,
+                                        fontWeight: FontWeight.w800,
                                       ),
                                     ),
                                   ],
@@ -205,7 +211,7 @@ class LoginPage extends StatelessWidget {
                                   style: GoogleFonts.plusJakartaSans(
                                     color: context.colors.appBg,
                                     fontSize: 20,
-                                    fontWeight: FontWeight.bold,
+                                    fontWeight: FontWeight.w800,
                                   ),
                                 ),
                         ),
@@ -275,7 +281,7 @@ class LoginPage extends StatelessWidget {
                           ),
                         ),
                         TextButton(
-                          onPressed: controller.GoogleSignIn,
+                          onPressed: controller.goToSignup,
                           child: Text(
                             "Create account",
                             style: GoogleFonts.plusJakartaSans(

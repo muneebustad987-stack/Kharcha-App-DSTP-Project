@@ -5,7 +5,6 @@ import 'package:my_kharcha/veiws/Signup_Screen.dart';
 import 'package:my_kharcha/veiws/bottom_navbar.dart';
 
 class LoginController extends GetxController {
-
   final RxBool isProtected = true.obs;
   final RxBool isLoading = false.obs;
 
@@ -51,11 +50,13 @@ class LoginController extends GetxController {
   Future<void> GoogleSignIn() async {
     await Future.delayed(const Duration(seconds: 2));
     Get.snackbar(
-      'Google SignIn',
-      'is not available',
+      'Create account',
+      'please click the create account button',
       snackPosition: SnackPosition.TOP,
       margin: const EdgeInsets.all(12),
       borderRadius: 15,
     );
   }
+
+  void goToSignup() => Get.to(() => const SignupScreen());
 }
