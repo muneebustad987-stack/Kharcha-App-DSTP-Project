@@ -5,16 +5,16 @@ import 'package:my_kharcha/veiws/Signup_Screen.dart';
 import 'package:my_kharcha/veiws/bottom_navbar.dart';
 
 class LoginController extends GetxController {
-  final RxBool isProtected = true.obs;
-  final RxBool isLoading = false.obs;
+ RxBool isProtected = true.obs;
+ RxBool isLoading = false.obs;
 
-  final TextEditingController emailController = TextEditingController();
-  final TextEditingController passController = TextEditingController();
-  final FocusNode emailFocus = FocusNode();
-  final FocusNode passFocus = FocusNode();
+ TextEditingController emailController = TextEditingController();
+ TextEditingController passController = TextEditingController();
+ FocusNode emailFocus = FocusNode();
+ FocusNode passFocus = FocusNode();
 
   @override
-  void onClose() {
+  void onDispose() {
     emailController.dispose();
     passController.dispose();
     emailFocus.dispose();
