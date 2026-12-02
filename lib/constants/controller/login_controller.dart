@@ -14,7 +14,7 @@ class LoginController extends GetxController {
  FocusNode passFocus = FocusNode();
 
   @override
-  void onDispose() {
+  void onClose() {
     emailController.dispose();
     passController.dispose();
     emailFocus.dispose();
