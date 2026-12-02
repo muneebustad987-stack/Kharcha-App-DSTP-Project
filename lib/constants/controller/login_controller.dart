@@ -42,9 +42,9 @@ class LoginController extends GetxController {
       borderRadius: 15,
     );
 
-    Get.to(() => const HomeScreen());
+    Get.offAll(() => const HomeScreen());
     isLoading.value = false;
-    Get.to(() => const DashboardScreen());
+    Get.offAll(() => const DashboardScreen());
   }
 
   Future<void> GoogleSignIn() async {
@@ -58,5 +58,5 @@ class LoginController extends GetxController {
     );
   }
 
-  void goToSignup() => Get.to(() => const SignupScreen());
+  void goToSignup() => Get.to(() => SignupScreen());
 }

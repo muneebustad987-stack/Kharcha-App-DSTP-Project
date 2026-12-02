@@ -30,7 +30,7 @@ class SignupScreen extends StatelessWidget {
         borderRadius: BorderRadius.circular(12.0),
         borderSide: BorderSide(color: context.colors.greyTxt, width: 2.0),
       ),
-      border: const OutlineInputBorder(),
+      border:  OutlineInputBorder(),
       suffixIcon: suffix,
     );
   }
@@ -47,7 +47,7 @@ class SignupScreen extends StatelessWidget {
       if (!context.mounted) return;
       Navigator.push(
         context,
-        MaterialPageRoute(builder: (context) => const LoginPage()),
+        MaterialPageRoute(builder: (context) =>  LoginPage()),
       );
     }
 
@@ -61,11 +61,11 @@ class SignupScreen extends StatelessWidget {
               GestureDetector(
                 onTap: () => Navigator.pop(context),
                 child: Container(
-                  padding: const EdgeInsets.symmetric(
+                  padding:  EdgeInsets.symmetric(
                     horizontal: 10,
                     vertical: 10,
                   ),
-                  margin: const EdgeInsets.symmetric(
+                  margin:  EdgeInsets.symmetric(
                     horizontal: 10,
                     vertical: 10,
                   ),
@@ -81,7 +81,7 @@ class SignupScreen extends StatelessWidget {
                 ),
               ),
               Padding(
-                padding: const EdgeInsets.all(10.0),
+                padding:  EdgeInsets.all(10.0),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -93,7 +93,7 @@ class SignupScreen extends StatelessWidget {
                         fontWeight: FontWeight.w800,
                       ),
                     ),
-                    const SizedBox(height: 10),
+                     SizedBox(height: 10),
                     Text(
                       "Back up your expenses and use Kharcha on all your devices.",
                       style: GoogleFonts.plusJakartaSans(
@@ -101,7 +101,7 @@ class SignupScreen extends StatelessWidget {
                         fontSize: 16,
                       ),
                     ),
-                    const SizedBox(height: 20),
+                     SizedBox(height: 20),
 
                     Text(
                       "Full name",
@@ -111,7 +111,7 @@ class SignupScreen extends StatelessWidget {
                         fontWeight: FontWeight.w200,
                       ),
                     ),
-                    const SizedBox(height: 10),
+                     SizedBox(height: 10),
                     TextField(
                       controller: c.nameController,
                       focusNode: c.nameFocus,
@@ -125,7 +125,7 @@ class SignupScreen extends StatelessWidget {
                       ),
                       decoration: _fieldDecoration(context, hint: "Your name"),
                     ),
-                    const SizedBox(height: 20),
+                     SizedBox(height: 20),
 
                     Text(
                       "Email",
@@ -135,7 +135,7 @@ class SignupScreen extends StatelessWidget {
                         fontWeight: FontWeight.w200,
                       ),
                     ),
-                    const SizedBox(height: 10),
+                     SizedBox(height: 10),
                     TextField(
                       controller: c.emailController,
                       focusNode: c.emailFocus,
@@ -149,7 +149,7 @@ class SignupScreen extends StatelessWidget {
                         hint: "muneebsheikh@gmail.com",
                       ),
                     ),
-                    const SizedBox(height: 20),
+                     SizedBox(height: 20),
 
                     Text(
                       "Password",
@@ -157,14 +157,14 @@ class SignupScreen extends StatelessWidget {
                         color: context.colors.greyTxt,
                       ),
                     ),
-                    const SizedBox(height: 10),
+                    SizedBox(height: 10),
                     Obx(
                       () => TextField(
                         controller: c.passController,
                         focusNode: c.passFocus,
                         obscureText: c.isProtected.value,
                         textInputAction: TextInputAction.done,
-                        autofillHints: const [AutofillHints.newPassword],
+                        autofillHints:  [AutofillHints.newPassword],
                         onSubmitted: (_) => onCreateAccount(),
                         style: TextStyle(color: context.colors.greyTxt),
                         decoration: _fieldDecoration(
@@ -184,7 +184,7 @@ class SignupScreen extends StatelessWidget {
                         ),
                       ),
                     ),
-                    const SizedBox(height: 20),
+                     SizedBox(height: 20),
 
                     Row(
                       children: [
@@ -230,10 +230,10 @@ class SignupScreen extends StatelessWidget {
                       ],
                     ),
 
-                    const SizedBox(height: 20),
+                    SizedBox(height: 20),
 
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                      padding:  EdgeInsets.symmetric(horizontal: 16),
                       width: double.infinity,
                       height: 50,
                       child: Obx(
@@ -265,7 +265,7 @@ class SignupScreen extends StatelessWidget {
                         ),
                       ),
                     ),
-                    const SizedBox(height: 30),
+                     SizedBox(height: 30),
 
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
@@ -281,7 +281,7 @@ class SignupScreen extends StatelessWidget {
                             Navigator.push(
                               context,
                               MaterialPageRoute(
-                                builder: (context) => const LoginPage(),
+                                builder: (context) =>  LoginPage(),
                               ),
                             );
                           },
@@ -295,7 +295,7 @@ class SignupScreen extends StatelessWidget {
                         ),
                       ],
                     ),
-                    const SizedBox(height: 10),
+                     SizedBox(height: 10),
                   ],
                 ),
               ),

@@ -180,7 +180,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         "Rs. 40,000",
                         style: GoogleFonts.plusJakartaSans(
                           color: context.colors.bottomNavBarBg,
-                          fontSize: 38,
+                          fontSize: 40,
                           fontWeight: FontWeight.w600,
                         ),
                       ),

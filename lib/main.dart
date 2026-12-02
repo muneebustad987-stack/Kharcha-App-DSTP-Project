@@ -6,7 +6,6 @@ import 'package:my_kharcha/constants/app_dark_theme.dart';
 import 'package:my_kharcha/constants/theme_controller.dart';
 import 'package:my_kharcha/veiws/Splash_screen.dart';
 
-
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await loadTheme(); 
