@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:my_kharcha/constants/app_colors_ext.dart';
-import 'package:my_kharcha/veiws/monthly_budget.dart';
-
-
+import 'package:my_kharcha/veiws/setting_screen.dart';
 
 class CategoryScreen extends StatefulWidget {
   const CategoryScreen({super.key});
@@ -34,7 +32,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
                             Navigator.push(
                               context,
                               MaterialPageRoute(
-                                builder: (context) => const MonthlyBudget(),
+                                builder: (context) => SettingScreen(),
                               ),
                             );
                           },
@@ -446,7 +444,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
                         ? Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                               SizedBox(
+                              SizedBox(
                                 width: 20,
                                 height: 20,
                                 child: CircularProgressIndicator(

@@ -3,6 +3,8 @@ import 'package:google_fonts/google_fonts.dart';
 
 import 'package:my_kharcha/constants/app_colors_ext.dart';
 import 'package:my_kharcha/constants/theme_controller.dart';
+import 'package:my_kharcha/veiws/category_screen.dart';
+import 'package:my_kharcha/veiws/monthly_budget.dart';
 
 class SettingScreen extends StatefulWidget {
   const SettingScreen({super.key});
@@ -90,7 +92,7 @@ class _SettingScreenState extends State<SettingScreen> {
                           ],
                         ),
                       ),
-                    
+
                       Padding(
                         padding: const EdgeInsets.symmetric(
                           vertical: 30,
@@ -179,10 +181,20 @@ class _SettingScreenState extends State<SettingScreen> {
                             ),
                           ),
                           SizedBox(width: 15),
-                          Icon(
-                            Icons.arrow_forward_ios,
-                            color: context.colors.greyTxt,
-                            size: 15,
+                          GestureDetector(
+                            onTap: () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) => MonthlyBudget(),
+                                ),
+                              );
+                            },
+                            child: Icon(
+                              Icons.arrow_forward_ios,
+                              color: context.colors.greyTxt,
+                              size: 15,
+                            ),
                           ),
                         ],
                       ),
@@ -212,10 +224,20 @@ class _SettingScreenState extends State<SettingScreen> {
                             ),
                           ),
                           SizedBox(width: 15),
-                          Icon(
-                            Icons.arrow_forward_ios,
-                            color: context.colors.greyTxt,
-                            size: 15,
+                          GestureDetector(
+                            onTap: () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) => CategoryScreen(),
+                                ),
+                              );
+                            },
+                            child: Icon(
+                              Icons.arrow_forward_ios,
+                              color: context.colors.greyTxt,
+                              size: 15,
+                            ),
                           ),
                         ],
                       ),

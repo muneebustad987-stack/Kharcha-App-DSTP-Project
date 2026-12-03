@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:my_kharcha/constants/app_colors_ext.dart';
-import 'package:my_kharcha/veiws/summary_screen.dart';
-
-
+import 'package:my_kharcha/veiws/setting_screen.dart';
 
 class MonthlyBudget extends StatefulWidget {
   const MonthlyBudget({super.key});
@@ -35,7 +33,7 @@ class _MonthlyBudgetState extends State<MonthlyBudget> {
                             Navigator.push(
                               context,
                               MaterialPageRoute(
-                                builder: (context) => const SummaryScreen(),
+                                builder: (context) => const SettingScreen(),
                               ),
                             );
                           },
@@ -449,7 +447,7 @@ class _MonthlyBudgetState extends State<MonthlyBudget> {
                         ? Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                               SizedBox(
+                              SizedBox(
                                 width: 20,
                                 height: 20,
                                 child: CircularProgressIndicator(
