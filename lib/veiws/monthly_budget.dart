@@ -30,12 +30,8 @@ class _MonthlyBudgetState extends State<MonthlyBudget> {
                       children: [
                         GestureDetector(
                           onTap: () {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (context) => const SettingScreen(),
-                              ),
-                            );
+                            Navigator.pop(context);
+
                           },
                           child: Container(
                             padding: const EdgeInsets.symmetric(
@@ -114,7 +110,8 @@ class _MonthlyBudgetState extends State<MonthlyBudget> {
                         Row(
                           children: [
                             Text(
-                              "Rs51,000 given to categories . Rs9,000 not assigned",
+                              "Rs 51,000 given to categories."
+                                  "\n Rs9,000 not assigned.",
                               style: GoogleFonts.plusJakartaSans(
                                 color: context.colors.bottomNavBarBg,
                                 fontSize: 13,

@@ -29,12 +29,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
                       children: [
                         GestureDetector(
                           onTap: () {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (context) => SettingScreen(),
-                              ),
-                            );
+                            Navigator.pop(context);
                           },
                           child: Container(
                             padding: const EdgeInsets.symmetric(

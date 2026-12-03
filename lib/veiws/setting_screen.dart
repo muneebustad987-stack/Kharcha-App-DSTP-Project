@@ -397,10 +397,13 @@ class _SettingScreenState extends State<SettingScreen> {
                             ),
                           ),
                           Spacer(),
-                          Icon(
-                            Icons.download,
-                            color: context.colors.greyTxt,
-                            size: 25,
+                          GestureDetector(
+                            onTap: () {},
+                            child: Icon(
+                              Icons.download,
+                              color: context.colors.greyTxt,
+                              size: 25,
+                            ),
                           ),
                         ],
                       ),
@@ -421,10 +424,13 @@ class _SettingScreenState extends State<SettingScreen> {
                             ),
                           ),
                           Spacer(),
-                          Icon(
-                            Icons.logout,
-                            color: context.colors.greyTxt,
-                            size: 25,
+                          GestureDetector(
+                            onTap: () {},
+                            child: Icon(
+                              Icons.logout,
+                              color: context.colors.greyTxt,
+                              size: 25,
+                            ),
                           ),
                         ],
                       ),
@@ -445,7 +451,13 @@ class _SettingScreenState extends State<SettingScreen> {
                             ),
                           ),
                           Spacer(),
-                          Icon(Icons.delete, color: Colors.red, size: 25),
+                          GestureDetector(
+                            onTap: () {},
+                            child: Icon(Icons.delete,
+                                color: Colors.red,
+                                size: 25,
+                            ),
+                          ),
                         ],
                       ),
                     ],

@@ -65,12 +65,7 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
                       ),
                       IconButton(
                         onPressed: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) => const AddExpenseScreen(),
-                            ),
-                          );
+                          Navigator.pop(context);
                         },
                         icon: const Icon(Icons.close, size: 18),
                       ),
@@ -337,12 +332,7 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
               children: [
                 GestureDetector(
                   onTap: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => const HomeScreen(),
-                      ),
-                    );
+                    Navigator.pop(context);
                   },
                   child: Container(
                     padding: const EdgeInsets.symmetric(
