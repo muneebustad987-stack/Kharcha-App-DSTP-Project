@@ -625,13 +625,13 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
                   Navigator.push(
                     context,
                     MaterialPageRoute(
-                      builder: (context) => const EditExpenses(),
+                      builder: (context) =>  EditExpenses(),
                     ),
                   );
                 },
 
                 child: isLoading
-                    ? const Row(
+                    ?  Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [],
                       )
@@ -645,8 +645,7 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
                       ),
               ),
             ),
-
-            const SizedBox(height: 30),
+            SizedBox(height: 30),
           ],
         ),
       ),

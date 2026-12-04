@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:my_kharcha/constants/app_colors_ext.dart';
-import 'package:my_kharcha/veiws/Add_expense_screen.dart';
+
 
 class EditExpenses extends StatefulWidget {
   const EditExpenses({super.key});
@@ -24,12 +24,7 @@ class _EditExpensesState extends State<EditExpenses> {
               children: [
                 GestureDetector(
                   onTap: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => const AddExpenseScreen(),
-                      ),
-                    );
+                    Navigator.pop(context);
                   },
                   child: Container(
                     padding: EdgeInsets.symmetric(horizontal: 10, vertical: 10),
