@@ -11,7 +11,7 @@ class SummaryScreen extends StatefulWidget {
 }
 
 class _SummaryScreenState extends State<SummaryScreen> {
-  final List<Map<String, dynamic>> expenses = const [
+  final List<Map<String, dynamic>> expenses = [
     {'name': 'Bills', 'value': 32.0, 'color': Color(0xFF8956F5)},
     {'name': 'Food', 'value': 29.0, 'color': Color(0xFFFFA000)},
     {'name': 'Transport', 'value': 13.0, 'color': Color(0xFF3985FF)},

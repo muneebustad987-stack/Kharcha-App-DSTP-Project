@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import 'package:my_kharcha/constants/app_colors_ext.dart';
+import 'package:my_kharcha/constants/controller/expenses_controller.dart';
 
 class ExpensesScreen extends StatefulWidget {
   const ExpensesScreen({super.key});
@@ -11,21 +13,9 @@ class ExpensesScreen extends StatefulWidget {
 }
 
 class _ExpensesScreenState extends State<ExpensesScreen> {
+  final ExpensesController controller = Get.put(ExpensesController());
   TextEditingController searchController = TextEditingController();
   FocusNode searchFocus = FocusNode();
-
-  int selectedIndex = 0;
-
-  List<String> categories = [
-    'All',
-    'Food',
-    'Transport',
-    'Bills',
-    'Shopping',
-    'Entertainment',
-    'Daraz order',
-    'Cinema tickets',
-  ];
 
   @override
   Widget build(BuildContext context) {
@@ -34,10 +24,7 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
       body: SingleChildScrollView(
         child: SafeArea(
           child: Padding(
-            padding: const EdgeInsets.symmetric(
-              horizontal: 20.0,
-              vertical: 10.0,
-            ),
+            padding: EdgeInsets.symmetric(horizontal: 20.0, vertical: 10.0),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -50,33 +37,30 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
                   ),
                 ),
 
-                const SizedBox(height: 10),
+                SizedBox(height: 10),
 
                 TextField(
                   controller: searchController,
                   textInputAction: TextInputAction.search,
                   focusNode: searchFocus,
                   keyboardType: TextInputType.text,
-                  style:  TextStyle(color: context.colors.greyTxt),
+                  style: TextStyle(color: context.colors.greyTxt),
                   decoration: InputDecoration(
                     fillColor: context.colors.bottomNavBarBg,
                     filled: true,
-                    prefixIcon:  Icon(
+                    prefixIcon: Icon(
                       Icons.search,
                       color: context.colors.greyTxt,
                     ),
                     hintText: "Search expenses",
-                    hintStyle:  TextStyle(color: context.colors.greyTxt),
+                    hintStyle: TextStyle(color: context.colors.greyTxt),
                     enabledBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12.0),
-                      borderSide: const BorderSide(
-                        color: Colors.grey,
-                        width: 1.0,
-                      ),
+                      borderSide: BorderSide(color: Colors.grey, width: 1.0),
                     ),
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12.0),
-                      borderSide:  BorderSide(
+                      borderSide: BorderSide(
                         color: context.colors.greyTxt,
                         width: 2.0,
                       ),
@@ -85,17 +69,20 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
                       borderRadius: BorderRadius.circular(12.0),
                     ),
                   ),
+                  onChanged: (value) {
+                    controller.saveSearch(value);
+                  },
                 ),
                 SizedBox(height: 15),
                 Row(
                   children: [
-                     Icon(
+                    Icon(
                       Icons.arrow_back_ios,
                       color: context.colors.greyTxt,
                       size: 18,
                     ),
                     Text(
-                      "October 2026",
+                      controller.month,
                       style: GoogleFonts.plusJakartaSans(
                         color: context.colors.blackTxt,
                         fontSize: 15,
@@ -109,7 +96,7 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
                     ),
                     Spacer(),
                     Text(
-                      "Total Rs 40,000",
+                      'Total ${controller.total}',
                       style: GoogleFonts.plusJakartaSans(
                         color: context.colors.greenBg,
                         fontSize: 15,
@@ -118,27 +105,27 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
                     ),
                   ],
                 ),
-                const SizedBox(height: 15),
+                SizedBox(height: 15),
                 SizedBox(
                   height: 42,
                   child: ListView.builder(
                     scrollDirection: Axis.horizontal,
-                    itemCount: categories.length,
+                    itemCount: controller.categories.length,
                     itemBuilder: (context, index) {
                       return GestureDetector(
                         onTap: () {
                           setState(() {
-                            selectedIndex = index;
+                            controller.selectCategory(index);
                           });
                         },
                         child: Container(
-                          margin: const EdgeInsets.only(right: 10),
-                          padding: const EdgeInsets.symmetric(
+                          margin: EdgeInsets.only(right: 10),
+                          padding: EdgeInsets.symmetric(
                             horizontal: 18,
                             vertical: 9,
                           ),
                           decoration: BoxDecoration(
-                            color: selectedIndex == index
+                            color: controller.selectedIndex == index
                                 ? context.colors.blackTxt
                                 : context.colors.bottomNavBarBg,
                             borderRadius: BorderRadius.circular(30),
@@ -146,9 +133,9 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
                           ),
                           child: Center(
                             child: Text(
-                              categories[index],
+                              controller.categories[index],
                               style: GoogleFonts.plusJakartaSans(
-                                color: selectedIndex == index
+                                color: controller.selectedIndex == index
                                     ? context.colors.bottomNavBarBg
                                     : context.colors.blackTxt,
                                 fontSize: 14,
@@ -205,7 +192,7 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
                               borderRadius: BorderRadius.circular(10),
                             ),
                             child: Icon(
-                              Icons.restaurant,
+                              controller.expensesList[0]['icon'],
                               color: Colors.orange,
                               size: 25,
                             ),
@@ -214,7 +201,7 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
                           Column(
                             children: [
                               Text(
-                                "Biryani lunch",
+                                controller.expensesList[0]['title'],
                                 style: GoogleFonts.plusJakartaSans(
                                   color: context.colors.blackTxt,
                                   fontSize: 15,
@@ -222,7 +209,7 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
                                 ),
                               ),
                               Text(
-                                "Food.1:15 PM",
+                                controller.expensesList[0]['subtitle'],
                                 style: GoogleFonts.plusJakartaSans(
                                   color: context.colors.greyTxt,
                                   fontSize: 13,
@@ -233,7 +220,7 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
                           ),
                           Spacer(),
                           Text(
-                            "Rs 850",
+                            controller.expensesList[0]['amount'],
                             style: GoogleFonts.plusJakartaSans(
                               color: context.colors.blackTxt,
                               fontSize: 15,
@@ -259,7 +246,7 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
                               borderRadius: BorderRadius.circular(10),
                             ),
                             child: Icon(
-                              Icons.directions_car_outlined,
+                              controller.expensesList[1]['icon'],
                               color: Colors.blue,
                               size: 25,
                             ),
@@ -268,7 +255,7 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
                           Column(
                             children: [
                               Text(
-                                "Careem ride",
+                                controller.expensesList[1]['title'],
                                 style: GoogleFonts.plusJakartaSans(
                                   color: context.colors.blackTxt,
                                   fontSize: 15,
@@ -276,7 +263,7 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
                                 ),
                               ),
                               Text(
-                                "Transport.9:40 AM",
+                                controller.expensesList[1]['subtitle'],
                                 style: GoogleFonts.plusJakartaSans(
                                   color: context.colors.greyTxt,
                                   fontSize: 13,
@@ -287,7 +274,7 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
                           ),
                           Spacer(),
                           Text(
-                            "Rs 620",
+                            controller.expensesList[1]['amount'],
                             style: GoogleFonts.plusJakartaSans(
                               color: context.colors.blackTxt,
                               fontSize: 15,
@@ -343,7 +330,7 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
                               borderRadius: BorderRadius.circular(10),
                             ),
                             child: Icon(
-                              Icons.favorite_border,
+                              controller.expensesList[2]['icon'],
                               color: Colors.red,
                               size: 25,
                             ),
@@ -352,7 +339,7 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
                           Column(
                             children: [
                               Text(
-                                "Pharmacy",
+                                controller.expensesList[2]['title'],
                                 style: GoogleFonts.plusJakartaSans(
                                   color: context.colors.blackTxt,
                                   fontSize: 15,
@@ -360,7 +347,7 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
                                 ),
                               ),
                               Text(
-                                "Health.6:30 PM",
+                                controller.expensesList[2]['subtitle'],
                                 style: GoogleFonts.plusJakartaSans(
                                   color: context.colors.greyTxt,
                                   fontSize: 13,
@@ -371,7 +358,7 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
                           ),
                           Spacer(),
                           Text(
-                            "Rs 940",
+                            controller.expensesList[2]['amount'],
                             style: GoogleFonts.plusJakartaSans(
                               color: context.colors.blackTxt,
                               fontSize: 15,
@@ -397,7 +384,7 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
                               borderRadius: BorderRadius.circular(10),
                             ),
                             child: Icon(
-                              Icons.shopping_bag_outlined,
+                              controller.expensesList[3]['icon'],
                               color: Colors.pink,
                               size: 25,
                             ),
@@ -406,7 +393,7 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
                           Column(
                             children: [
                               Text(
-                                "Daraz order",
+                                controller.expensesList[3]['title'],
                                 style: GoogleFonts.plusJakartaSans(
                                   color: context.colors.blackTxt,
                                   fontSize: 15,
@@ -414,7 +401,7 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
                                 ),
                               ),
                               Text(
-                                "Shopping.2:10 PM",
+                                controller.expensesList[3]['subtitle'],
                                 style: GoogleFonts.plusJakartaSans(
                                   color: context.colors.greyTxt,
                                   fontSize: 13,
@@ -425,7 +412,7 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
                           ),
                           Spacer(),
                           Text(
-                            "Rs 3,200",
+                            controller.expensesList[3]['amount'],
                             style: GoogleFonts.plusJakartaSans(
                               color: context.colors.blackTxt,
                               fontSize: 15,
@@ -481,7 +468,7 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
                               borderRadius: BorderRadius.circular(10),
                             ),
                             child: Icon(
-                              Icons.receipt_long,
+                              controller.expensesList[4]['icon'],
                               color: Colors.purple,
                               size: 25,
                             ),
@@ -490,7 +477,7 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
                           Column(
                             children: [
                               Text(
-                                "K-Electric bill",
+                                controller.expensesList[4]['title'],
                                 style: GoogleFonts.plusJakartaSans(
                                   color: context.colors.blackTxt,
                                   fontSize: 15,
@@ -498,7 +485,7 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
                                 ),
                               ),
                               Text(
-                                "Bills.11:00 AM",
+                                controller.expensesList[4]['subtitle'],
                                 style: GoogleFonts.plusJakartaSans(
                                   color: context.colors.greyTxt,
                                   fontSize: 13,
@@ -509,7 +496,7 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
                           ),
                           Spacer(),
                           Text(
-                            "Rs 7,400",
+                            controller.expensesList[4]['amount'],
                             style: GoogleFonts.plusJakartaSans(
                               color: context.colors.blackTxt,
                               fontSize: 15,
@@ -535,7 +522,7 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
                               borderRadius: BorderRadius.circular(10),
                             ),
                             child: Icon(
-                              Icons.star_border_outlined,
+                              controller.expensesList[5]['icon'],
                               color: Colors.greenAccent,
                               size: 25,
                             ),
@@ -544,7 +531,7 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
                           Column(
                             children: [
                               Text(
-                                "Cinema tickets",
+                                controller.expensesList[5]['title'],
                                 style: GoogleFonts.plusJakartaSans(
                                   color: context.colors.blackTxt,
                                   fontSize: 15,
@@ -552,7 +539,7 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
                                 ),
                               ),
                               Text(
-                                "Fun.8:00 PM",
+                                controller.expensesList[5]['subtitle'],
                                 style: GoogleFonts.plusJakartaSans(
                                   color: context.colors.greyTxt,
                                   fontSize: 13,
@@ -563,7 +550,7 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
                           ),
                           Spacer(),
                           Text(
-                            "Rs 1,600",
+                            controller.expensesList[5]['amount'],
                             style: GoogleFonts.plusJakartaSans(
                               color: context.colors.blackTxt,
                               fontSize: 15,

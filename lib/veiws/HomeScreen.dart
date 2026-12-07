@@ -1,10 +1,10 @@
 import 'dart:io';
-
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:my_kharcha/constants/app_colors_ext.dart';
-
+import 'package:my_kharcha/constants/controller/Home_controller.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -14,48 +14,9 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  List<Map<String, dynamic>> myList = [
-    {
-      'title': 'Biryani lunch',
-      'subtitle': 'Food · Today, 1:15 PM',
-      'amount': 'Rs 850',
-      'icon': Icons.restaurant,
-      'iconColor': Colors.orange,
-      'bgColor': Color(0xFFFFF0D8),
-    },
-    {
-      'title': 'Careem ride',
-      'subtitle': 'Transport · Today, 9:40 AM',
-      'amount': 'Rs 620',
-      'icon': Icons.directions_car,
-      'iconColor': Colors.blue,
-      'bgColor': Color(0xFFE0EDFF),
-    },
-    {
-      'title': 'Pharmacy',
-      'subtitle': 'Health · Yesterday',
-      'amount': 'Rs 940',
-      'icon': Icons.favorite_border,
-      'iconColor': Colors.red,
-      'bgColor': Color(0xFFFFE3E1),
-    },
-    {
-      'title': 'Daraz order',
-      'subtitle': 'Shopping · Yesterday',
-      'amount': 'Rs 3,200',
-      'icon': Icons.shopping_bag_outlined,
-      'iconColor': Colors.pink,
-      'bgColor': Color(0xFFFCE1F0),
-    },
-    {
-      'title': 'K-Electric bill',
-      'subtitle': 'Bills · 28 Sep',
-      'amount': 'Rs 7,400',
-      'icon': Icons.receipt_long,
-      'iconColor': Colors.deepPurple,
-      'bgColor': Color(0xFFEDE2FF),
-    },
-  ];
+  final HomeController controller = Get.put(HomeController());
+
+
   File? myImage;
 
   @override
@@ -252,13 +213,13 @@ class _HomeScreenState extends State<HomeScreen> {
                     border: Border.all(color: context.colors.appBg),
                   ),
                   child: ListView.builder(
-                    itemCount: myList.length,
+                    itemCount: controller.myList.length,
                     itemBuilder: (context, index) {
-                      final item = myList[index];
+                      final item = controller.myList[index];
                       return Container(
                         padding: EdgeInsets.symmetric(vertical: 10),
                         decoration: BoxDecoration(
-                          border: index == myList.length - 1
+                          border: index == controller.myList.length - 1
                               ? null
                               : Border(
                                   bottom: BorderSide(

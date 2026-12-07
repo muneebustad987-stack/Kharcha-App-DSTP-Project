@@ -53,7 +53,7 @@ class LoginController extends GetxController {
       'Create account',
       'please click the create account button',
       snackPosition: SnackPosition.TOP,
-      margin: const EdgeInsets.all(12),
+      margin:  EdgeInsets.all(12),
       borderRadius: 15,
     );
   }
