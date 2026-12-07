@@ -114,8 +114,6 @@ class ExpensesController extends GetxController {
     } else {
       await saveData();
     }
-
-    update();
   }
 
   Future<void> selectCategory(int index) async {

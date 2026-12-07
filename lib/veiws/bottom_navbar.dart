@@ -37,7 +37,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
         ),
         color: context.colors.bottomNavBarBg,
         child: Padding(
-          padding: const EdgeInsets.only(top: 8.0),
+          padding:  EdgeInsets.only(top: 8.0, bottom: 10.0),
           child: Row(
             children: [
               navbarItem(label: 'Home', index: 0, navBarIcon: Icons.home),
@@ -47,13 +47,13 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   Navigator.push(
                     context,
                     MaterialPageRoute(
-                      builder: (context) => const AddExpenseScreen(),
+                      builder: (context) =>  AddExpenseScreen(),
                     ),
                   );
                 },
                 child: Container(
-                  height: 52,
-                  width: 52,
+                  height: 40,
+                  width: 40,
                   decoration:  BoxDecoration(
                     color: context.colors.greenBg,
                     shape: BoxShape.circle,

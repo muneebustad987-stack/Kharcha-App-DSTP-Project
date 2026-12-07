@@ -427,16 +427,18 @@ class _MonthlyBudgetState extends State<MonthlyBudget> {
                 Container(
                   padding: EdgeInsets.symmetric(horizontal: 16),
                   width: double.infinity,
-                  height: 40,
+                  height: 60,
                   child: ElevatedButton(
                     style: ElevatedButton.styleFrom(
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadiusGeometry.circular(15),
+                      ),
                       backgroundColor: context.colors.greenBg,
                     ),
                     onPressed: () async {
                       isLoading = false;
                       setState(() {});
                       await Future.delayed(Duration(seconds: 3));
-
                       isLoading = false;
                       setState(() {});
                     },
@@ -452,7 +454,7 @@ class _MonthlyBudgetState extends State<MonthlyBudget> {
                                   strokeWidth: 2,
                                 ),
                               ),
-                              const SizedBox(width: 12),
+                               SizedBox(width: 12),
                             ],
                           )
                         : Text(

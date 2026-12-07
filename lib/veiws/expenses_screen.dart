@@ -211,7 +211,7 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
                               Text(
                                 controller.expensesList[0]['subtitle'],
                                 style: GoogleFonts.plusJakartaSans(
-                                  color: context.colors.greyTxt,
+                                  color: context.colors.blackTxt,
                                   fontSize: 13,
                                   fontWeight: FontWeight.w400,
                                 ),
@@ -265,7 +265,7 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
                               Text(
                                 controller.expensesList[1]['subtitle'],
                                 style: GoogleFonts.plusJakartaSans(
-                                  color: context.colors.greyTxt,
+                                  color: context.colors.blackTxt,
                                   fontSize: 13,
                                   fontWeight: FontWeight.w400,
                                 ),
@@ -349,7 +349,7 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
                               Text(
                                 controller.expensesList[2]['subtitle'],
                                 style: GoogleFonts.plusJakartaSans(
-                                  color: context.colors.greyTxt,
+                                  color: context.colors.blackTxt,
                                   fontSize: 13,
                                   fontWeight: FontWeight.w400,
                                 ),
@@ -403,7 +403,7 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
                               Text(
                                 controller.expensesList[3]['subtitle'],
                                 style: GoogleFonts.plusJakartaSans(
-                                  color: context.colors.greyTxt,
+                                  color: context.colors.blackTxt,
                                   fontSize: 13,
                                   fontWeight: FontWeight.w400,
                                 ),
@@ -487,7 +487,7 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
                               Text(
                                 controller.expensesList[4]['subtitle'],
                                 style: GoogleFonts.plusJakartaSans(
-                                  color: context.colors.greyTxt,
+                                  color: context.colors.blackTxt,
                                   fontSize: 13,
                                   fontWeight: FontWeight.w400,
                                 ),

@@ -195,7 +195,7 @@ class _LoginPageState extends State<LoginPage> {
                                         strokeWidth: 2,
                                       ),
                                     ),
-                                    const SizedBox(width: 12),
+                                     SizedBox(width: 12),
                                     Text(
                                       "Signing...",
                                       style: GoogleFonts.plusJakartaSans(

@@ -65,9 +65,14 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
                       ),
                       IconButton(
                         onPressed: () {
-                          Navigator.pop(context);
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) =>  AddExpenseScreen(),
+                            ),
+                          );
                         },
-                        icon: const Icon(Icons.close, size: 18),
+                        icon:  Icon(Icons.close, size: 18),
                       ),
                     ],
                   ),
@@ -354,9 +359,6 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
                     ),
                   ),
                 ),
-
-                SizedBox(width: 50),
-
                 Column(
                   children: [
                     Align(
@@ -433,13 +435,13 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
                           hintStyle: TextStyle(color: context.colors.greyTxt),
                           enabledBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(12),
-                            borderSide: const BorderSide(
+                            borderSide:  BorderSide(
                               color: Colors.transparent,
                             ),
                           ),
                           focusedBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(12),
-                            borderSide: const BorderSide(
+                            borderSide:  BorderSide(
                               color: Colors.transparent,
                             ),
                           ),
@@ -451,13 +453,13 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
               ],
             ),
 
-            const SizedBox(height: 10),
+            SizedBox(height: 10),
 
             Padding(
-              padding: const EdgeInsets.all(10.0),
+              padding:  EdgeInsets.all(10.0),
               child: Container(
                 width: double.infinity,
-                padding: const EdgeInsets.all(12.0),
+                padding: EdgeInsets.all(12.0),
                 decoration: BoxDecoration(
                   color: context.colors.bottomNavBarBg,
                   borderRadius: BorderRadius.circular(16),
@@ -479,12 +481,12 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
                             ),
                           ),
 
-                          const SizedBox(width: 10),
+                         SizedBox(width: 10),
 
                           Container(
                             height: 32,
                             width: 32,
-                            padding: const EdgeInsets.all(8),
+                            padding:  EdgeInsets.all(8),
                             decoration: BoxDecoration(
                               color: selectedCategoryColor.withValues(
                                 alpha: 0.12,
@@ -498,7 +500,7 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
                             ),
                           ),
 
-                          const SizedBox(width: 10),
+                           SizedBox(width: 10),
 
                           Text(
                             selectedCategory,
@@ -587,9 +589,7 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
                             fontWeight: FontWeight.w800,
                           ),
                         ),
-
                         Spacer(),
-
                         Icon(
                           Icons.arrow_forward_ios,
                           color: context.colors.greyTxt,
@@ -601,9 +601,7 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
                 ),
               ),
             ),
-
             Spacer(),
-
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 16),
               width: double.infinity,

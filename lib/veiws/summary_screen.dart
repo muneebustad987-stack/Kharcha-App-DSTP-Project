@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:my_kharcha/constants/app_colors_ext.dart';
+import 'package:my_kharcha/constants/controller/summary_controller.dart';
 
 class SummaryScreen extends StatefulWidget {
   const SummaryScreen({super.key});
@@ -11,17 +13,7 @@ class SummaryScreen extends StatefulWidget {
 }
 
 class _SummaryScreenState extends State<SummaryScreen> {
-  final List<Map<String, dynamic>> expenses = [
-    {'name': 'Bills', 'value': 32.0, 'color': Color(0xFF8956F5)},
-    {'name': 'Food', 'value': 29.0, 'color': Color(0xFFFFA000)},
-    {'name': 'Transport', 'value': 13.0, 'color': Color(0xFF3985FF)},
-    {'name': 'Shopping', 'value': 12.0, 'color': Color(0xFFE83E91)},
-    {'name': 'Health', 'value': 6.0, 'color': Color(0xFFFF414D)},
-    {'name': 'Fun', 'value': 8.0, 'color': Color(0xFF12BFA5)},
-  ];
-  int selectedIndex = 1;
-
-  List<String> items = ["Week", "Month", "Year"];
+  final SummaryController controller = Get.put(SummaryController());
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -54,14 +46,14 @@ class _SummaryScreenState extends State<SummaryScreen> {
                     border: Border.all(color: Colors.grey.shade300),
                   ),
                   child: Row(
-                    children: List.generate(items.length, (index) {
-                      bool isSelected = selectedIndex == index;
+                    children: List.generate(controller.items.length, (index) {
+                      bool isSelected = controller.selectedIndex == index;
 
                       return Expanded(
                         child: GestureDetector(
                           onTap: () {
                             setState(() {
-                              selectedIndex = index;
+                             controller.selectedIndex = index;
                             });
                           },
                           child: Container(
@@ -73,7 +65,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                               borderRadius: BorderRadius.circular(20),
                             ),
                             child: Text(
-                              items[index],
+                              controller.items[index],
                               style: GoogleFonts.plusJakartaSans(
                                 fontSize: 14,
                                 fontWeight: isSelected
@@ -85,6 +77,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                               ),
                             ),
                           ),
+
                         ),
                       );
                     }),
@@ -119,12 +112,12 @@ class _SummaryScreenState extends State<SummaryScreen> {
                   ],
                 ),
 
-                const SizedBox(height: 10),
+                 SizedBox(height: 10),
 
                 Container(
                   height: 160,
                   width: double.infinity,
-                  padding: const EdgeInsets.all(12),
+                  padding:  EdgeInsets.all(12),
                   decoration: BoxDecoration(
                     color: context.colors.bottomNavBarBg,
                     borderRadius: BorderRadius.circular(20),
@@ -143,7 +136,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                                 sectionsSpace: 0,
                                 centerSpaceRadius: 42,
                                 startDegreeOffset: -90,
-                                sections: expenses.map((expense) {
+                                sections: controller.SummaryList.map((expense) {
                                   return PieChartSectionData(
                                     value: expense['value'],
                                     color: expense['color'],
@@ -157,11 +150,12 @@ class _SummaryScreenState extends State<SummaryScreen> {
                             Column(
                               mainAxisSize: MainAxisSize.min,
                               children: [
-                                const Text(
+                                 Text(
                                   'Total',
                                   style: TextStyle(
-                                    fontSize: 11,
-                                    color: Colors.grey,
+                                    fontSize: 12,
+                                    color: context.colors.blackTxt,
+                                    fontWeight: FontWeight.w400,
                                   ),
                                 ),
 
@@ -179,14 +173,14 @@ class _SummaryScreenState extends State<SummaryScreen> {
                         ),
                       ),
 
-                      const SizedBox(width: 12),
+                       SizedBox(width: 12),
 
                       Expanded(
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
-                          children: expenses.map((expense) {
+                          children:controller.SummaryList.map((expense) {
                             return Padding(
-                              padding: const EdgeInsets.symmetric(vertical: 3),
+                              padding: EdgeInsets.symmetric(vertical: 3),
                               child: Row(
                                 children: [
                                   Container(
@@ -198,7 +192,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                                     ),
                                   ),
 
-                                  const SizedBox(width: 7),
+                                  SizedBox(width: 7),
 
                                   Expanded(
                                     child: Text(
@@ -227,11 +221,11 @@ class _SummaryScreenState extends State<SummaryScreen> {
                   ),
                 ),
 
-                const SizedBox(height: 10),
+                SizedBox(height: 10),
                 Container(
                   height: 246,
                   width: double.infinity,
-                  padding: const EdgeInsets.all(18),
+                  padding: EdgeInsets.all(18),
                   decoration: BoxDecoration(
                     color: context.colors.bottomNavBarBg,
                     borderRadius: BorderRadius.circular(26),
@@ -247,7 +241,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                             style: GoogleFonts.plusJakartaSans(
                               fontSize: 17,
                               fontWeight: FontWeight.w800,
-                              color: context.colors.greyTxt,
+                              color: context.colors.blackTxt,
                             ),
                           ),
 
@@ -255,13 +249,13 @@ class _SummaryScreenState extends State<SummaryScreen> {
                             'Highest: Week 2',
                             style: GoogleFonts.plusJakartaSans(
                               fontSize: 14,
-                              color: context.colors.greyTxt,
+                              color: context.colors.blackTxt,
                               fontWeight: FontWeight.w600,
                             ),
                           ),
                         ],
                       ),
-                      const SizedBox(height: 18),
+                      SizedBox(height: 18),
                       Expanded(
                         child: Column(
                           children: [

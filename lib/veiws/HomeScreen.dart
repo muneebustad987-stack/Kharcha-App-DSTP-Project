@@ -201,9 +201,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                 ],
               ),
-
               SizedBox(height: 12),
-
               Expanded(
                 child: Container(
                   padding: EdgeInsets.symmetric(horizontal: 12, vertical: 4),
@@ -215,7 +213,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   child: ListView.builder(
                     itemCount: controller.myList.length,
                     itemBuilder: (context, index) {
-                      final item = controller.myList[index];
+                      var item = controller.myList[index];
                       return Container(
                         padding: EdgeInsets.symmetric(vertical: 10),
                         decoration: BoxDecoration(
@@ -252,7 +250,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                     style: GoogleFonts.plusJakartaSans(
                                       fontSize: 13,
                                       fontWeight: FontWeight.w700,
-                                      color: context.colors.greyTxt,
+                                      color: context.colors.blackTxt,
                                     ),
                                   ),
                                   SizedBox(height: 3),
@@ -260,7 +258,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                     item['subtitle'],
                                     style: GoogleFonts.plusJakartaSans(
                                       fontSize: 10,
-                                      color: context.colors.greyTxt,
+                                      color: context.colors.blackTxt,
                                     ),
                                   ),
                                 ],
@@ -271,7 +269,7 @@ class _HomeScreenState extends State<HomeScreen> {
                               style: GoogleFonts.plusJakartaSans(
                                 fontSize: 12,
                                 fontWeight: FontWeight.w800,
-                                color: context.colors.greyTxt,
+                                color: context.colors.blackTxt,
                               ),
                             ),
                           ],

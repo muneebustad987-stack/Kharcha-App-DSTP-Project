@@ -56,18 +56,13 @@ class HomeController extends GetxController {
 
   Future<void> myExpensesListToTaskModel() async {
     final SharedPreferences prefs = await SharedPreferences.getInstance();
-
     List<String>? stringList = prefs.getStringList("HomeData");
-
     if (stringList != null && stringList.isNotEmpty) {
       var mapList = stringList.map((e) => jsonDecode(e)).toList();
-
       myList = mapList.map((e) => Map<String, dynamic>.from(e)).toList();
     } else {
       await myExpensesList();
     }
-
-    update();
   }
 
   @override
